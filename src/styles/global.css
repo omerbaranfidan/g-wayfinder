@@ -1762,13 +1762,13 @@ a {
     transform: translateY(0) rotate(0deg) scale(1);
   }
   35% {
-    transform: translateY(-4px) rotate(175deg) scale(1.08);
+    transform: translateY(-4px) rotate(-175deg) scale(1.08);
   }
   75% {
-    transform: translateY(-1px) rotate(366deg) scale(1.02);
+    transform: translateY(-1px) rotate(-366deg) scale(1.02);
   }
   100% {
-    transform: translateY(0) rotate(360deg) scale(1);
+    transform: translateY(0) rotate(-360deg) scale(1);
   }
 }
 
