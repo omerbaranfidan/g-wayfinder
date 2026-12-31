@@ -138,6 +138,7 @@ export const TOOLS: ToolItem[] = [
     cardRequired: false,
     sufficiency: 'standalone_mid',
     status: 'active',
+    hiddenGem: true,
     lastVerified: '2026-12-31',
     summary: {
       tr: 'Yüzlerce PDF, taranmış görsel ve ses kaydında OCR, transkript ve kişi/kurum eşleştirmesi yapan araştırmacı aracı.',
@@ -407,6 +408,7 @@ export const TOOLS: ToolItem[] = [
     cardRequired: false,
     sufficiency: 'standalone_mid',
     status: 'active',
+    hiddenGem: true,
     lastVerified: '2026-12-31',
     summary: {
       tr: 'Sheets, Docs, Forms ve Gmail arasında küçük JavaScript otomasyonları ve özel formüller yazmanı sağlar.',
@@ -493,6 +495,7 @@ export const TOOLS: ToolItem[] = [
     cardRequired: false,
     sufficiency: 'standalone_mid',
     status: 'active',
+    hiddenGem: true,
     lastVerified: '2026-12-31',
     summary: {
       tr: 'Bilgisayarına hiçbir şey kurmadan ve kart bağlamadan büyük veri setleri üzerinde gerçek bulut SQL sorgusu çalıştırmanı sağlar.',
@@ -793,6 +796,7 @@ export const TOOLS: ToolItem[] = [
     cardRequired: false,
     sufficiency: 'standalone_mid',
     status: 'active',
+    hiddenGem: true,
     lastVerified: '2026-12-31',
     summary: {
       tr: 'Google Earth’ün gerçek 3B uydu ve şehir görüntüleriyle tarayıcıda sinematik harita animasyonları oluşturur.',
@@ -835,6 +839,7 @@ export const TOOLS: ToolItem[] = [
     cardRequired: false,
     sufficiency: 'prototype_boost',
     status: 'labs',
+    hiddenGem: true,
     lastVerified: '2026-12-31',
     summary: {
       tr: 'Doğal dil veya görsel tarifinden mobil/web arayüz taslakları ve başlangıç ön yüz kodu çıkaran AI tasarım tuvali.',
@@ -1152,5 +1157,622 @@ export const TOOLS: ToolItem[] = [
       en: 'Measures point-in-time technical metrics only—high Lighthouse scores do not guarantee strong visual craft or UX.',
     },
     pairsWith: ['search-console', 'google-fonts', 'google-sites'],
+  },
+
+  // 7. CURATED NICHE & HIDDEN GEMS (+15 → 42 TOTAL)
+  {
+    id: 'google-illuminate',
+    name: 'Google Illuminate',
+    url: 'https://illuminate.google.com',
+    category: 'research',
+    roles: ['student', 'creator'],
+    pricingTier: 'free',
+    cardRequired: false,
+    sufficiency: 'standalone_mid',
+    status: 'labs',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'Ağır akademik makaleleri (özellikle bilgisayar bilimi/arXiv) iki AI sunucunun tartıştığı sesli özetlere çevirir.',
+      en: 'Transforms dense academic papers (like arXiv research) into conversational two-host AI audio discussions.',
+    },
+    freeReality: {
+      tr: 'Google Labs altında ücretsiz ve kartsız kullanılır; ancak desteklenen konu/makale kaynağı sınırlıdır ve günlük üretim limiti uygulanır.',
+      en: 'Free via Google Labs with no card; limited to supported paper sources and subject to experimental daily generation caps.',
+    },
+    replaces: ['Speechify'],
+    searchKeywords: {
+      tr: ['makaleden podcast', 'arxiv özet', 'sesli makale', 'akademik ses', 'araştırma dinle'],
+      en: ['paper to podcast', 'arxiv audio', 'research podcast', 'listen to papers', 'illuminate'],
+    },
+    useCases: {
+      tr: [
+        'Yolda yürürken uzun İngilizce akademik makalelerin ana argümanlarını sohbet formatında dinlemek.',
+        'Karmaşık teknik kavramları iki kişinin soru-cevap akışıyla hızlıca sindirmek.',
+      ],
+      en: [
+        'Listen to dense arXiv research papers as concise audio dialogues while commuting.',
+        'Grasp difficult technical papers faster before reading the full PDF.',
+      ],
+    },
+    honestLimit: {
+      tr: 'Kendi özel ders PDF’lerini yüklemek ve soru sormak için NotebookLM çok daha esnektir; Illuminate daha çok kamuya açık makale odaklıdır.',
+      en: 'NotebookLM is far more flexible for your own custom PDFs and Q&A; Illuminate focuses mainly on public research papers.',
+    },
+    pairsWith: ['google-scholar', 'notebooklm'],
+  },
+  {
+    id: 'google-learn-about',
+    name: 'Google Learn About',
+    url: 'https://learning.google.com/experiments/learn-about',
+    category: 'research',
+    roles: ['student'],
+    pricingTier: 'free',
+    cardRequired: false,
+    sufficiency: 'standalone_mid',
+    status: 'labs',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'Düz sohbet yerine konuları görsel kavram kartları, sözlük kutuları ve mini testlerle adım adım öğreten AI rehberi.',
+      en: 'Interactive learning companion that teaches topics through structured cards, glossaries, visual guides, and mini quizzes.',
+    },
+    freeReality: {
+      tr: 'Google Labs deneyi olarak kartsız ve ücretsizdir; bölgesel erişim ve dil desteği kademeli olarak açılmaktadır.',
+      en: 'Free Google Labs experiment with no credit card; regional availability and non-English depth vary.',
+    },
+    replaces: ['Khanmigo', 'Quizlet Plus'],
+    searchKeywords: {
+      tr: ['konu öğrenme', 'etkileşimli ders', 'kavram kartı', 'sınav hazırlık', 'öğrenci ai', 'learnlm'],
+      en: ['interactive learning', 'study companion', 'concept cards', 'guided tutor', 'learnlm'],
+    },
+    useCases: {
+      tr: [
+        'Sıfırdan yeni bir iktisat, istatistik veya algoritma konusunu parçalı kartlarla öğrenmek.',
+        'Bilmediğin terimlere anında tıklayıp ders akışını bozmadan derinleşmek.',
+      ],
+      en: [
+        'Break down unfamiliar economics, statistics, or CS concepts into bite-sized visual steps.',
+        'Click inline vocabulary terms and mini quizzes without losing your place.',
+      ],
+    },
+    honestLimit: {
+      tr: 'Müfredatına birebir uymayan konularda genel bilgi verir; kendi hocanın slaytlarından çalışmak için NotebookLM kullan.',
+      en: 'Covers general concepts rather than your professor’s exact syllabus—use NotebookLM for course-specific slides.',
+    },
+    pairsWith: ['notebooklm', 'gemini-canvas'],
+  },
+  {
+    id: 'google-patents',
+    name: 'Google Patents',
+    url: 'https://patents.google.com',
+    category: 'research',
+    roles: ['student', 'dev', 'data'],
+    pricingTier: 'free',
+    cardRequired: false,
+    sufficiency: 'standalone_pro',
+    status: 'active',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'Dünya genelindeki milyonlarca patenti ve başvuruyu tam metin, teknik çizim ve indirilebilir PDF olarak tarar.',
+      en: 'Full-text search engine indexing millions of global patents, filings, prior art, and technical diagrams with free PDF downloads.',
+    },
+    freeReality: {
+      tr: 'Tamamen ücretsizdir; giriş, abonelik veya indirme limiti olmadan kullanılabilir.',
+      en: '100% free with no login, paywall, or download quotas.',
+    },
+    replaces: ['PatSnap', 'Orbit Intelligence'],
+    searchKeywords: {
+      tr: ['patent arama', 'teknik çizim', 'buluş araştırması', 'bitirme projesi', 'fikri mülkiyet', 'prior art'],
+      en: ['patent search', 'prior art', 'technical diagrams', 'intellectual property', 'inventions'],
+    },
+    useCases: {
+      tr: [
+        'Girişim fikri veya mühendislik bitirme projesi öncesinde benzer teknolojilerin patentlerini incelemek.',
+        'Büyük şirketlerin hangi donanım/yazılım mimarilerine yatırım yaptığını teknik çizimlerle görmek.',
+      ],
+      en: [
+        'Check prior art before building a startup idea or capstone engineering project.',
+        'Inspect technical diagrams and claims filed by major tech companies.',
+      ],
+    },
+    honestLimit: {
+      tr: 'Resmi hukuki patent tescil araştırmasının yerine geçmez; ticari başvuru öncesi mutlaka patent vekiliyle doğrulanmalıdır.',
+      en: 'Not a substitute for formal legal clearance—consult a patent attorney before commercial filings.',
+    },
+    pairsWith: ['google-scholar', 'gemini-deep-research'],
+  },
+  {
+    id: 'fact-check-explorer',
+    name: 'Google Fact Check Explorer',
+    url: 'https://toolbox.google.com/factcheck/explorer',
+    category: 'research',
+    roles: ['creator', 'student', 'data'],
+    pricingTier: 'free',
+    cardRequired: false,
+    sufficiency: 'standalone_mid',
+    status: 'active',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'Bağımsız teyit kuruluşlarının incelediği iddiaları, viral görselleri ve haberleri küresel arşivde sorgular.',
+      en: 'Searches global fact-checks from independent verification organizations across claims, topics, and viral images.',
+    },
+    freeReality: {
+      tr: 'Tamamen ücretsizdir; web arayüzü ve temel geliştirici API’si ücret talep etmez.',
+      en: '100% free via web UI (and free developer API under standard Google API guidelines).',
+    },
+    replaces: ['ClaimBuster', 'Factmata'],
+    searchKeywords: {
+      tr: ['teyit', 'doğrulama', 'sahte haber', 'fact check', 'kaynak kontrolü', 'içerik doğrulama'],
+      en: ['fact check', 'claim verification', 'misinformation', 'journalism', 'verify image'],
+    },
+    useCases: {
+      tr: [
+        'YouTube/Instagram içeriği yayınlamadan önce viral bir istatistiğin veya görselin yalanlanıp yalanlanmadığını kontrol etmek.',
+        'Sosyal bilimler ve medya ödevlerinde uluslararası doğrulama kayıtlarına ulaşmak.',
+      ],
+      en: [
+        'Verify viral claims or statistics before citing them in videos or articles.',
+        'Research global verification history for media studies or reporting.',
+      ],
+    },
+    honestLimit: {
+      tr: 'Yalnızca daha önce teyit kuruluşlarınca incelenmiş iddiaları gösterir; yeni çıkan yerel bir söylentide sonuç dönmeyebilir.',
+      en: 'Only surfaces claims already reviewed by participating fact-checkers—brand-new local rumors may not appear.',
+    },
+    pairsWith: ['google-pinpoint', 'google-scholar'],
+  },
+  {
+    id: 'google-cloud-shell',
+    name: 'Google Cloud Shell',
+    url: 'https://shell.cloud.google.com',
+    category: 'dev',
+    roles: ['dev', 'student', 'data'],
+    pricingTier: 'free',
+    cardRequired: false,
+    sufficiency: 'standalone_pro',
+    status: 'active',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'Kredi kartı istemeden tarayıcıda 5 GB kalıcı diskli hazır Linux makinesi, web IDE, Docker, Python ve Node.js sunar.',
+      en: 'Card-free browser Linux virtual machine with 5 GB persistent home storage, built-in web editor, Docker, Python, and Node.',
+    },
+    freeReality: {
+      tr: 'Kredi kartı istemez! 5 GB kalıcı `$HOME` depolama ve haftalık ~50 saat kullanım ücretsizdir (oturumlar ~12 saatte veya hareketsizlikte kapanır).',
+      en: 'No credit card needed: 5 GB persistent `$HOME` disk and ~50 hours/week free (sessions time out after inactivity or 12 hrs).',
+    },
+    replaces: ['GitHub Codespaces', 'Gitpod', 'Replit'],
+    searchKeywords: {
+      tr: ['ücretsiz linux', 'tarayıcı terminal', 'bulut ide', 'docker pratik', 'kartsız sunucu', 'cloud shell', 'codespaces alternatifi'],
+      en: ['free linux vm', 'browser terminal', 'cloud ide', 'docker sandbox', 'codespaces alternative', 'cloud shell'],
+    },
+    useCases: {
+      tr: [
+        'Kendi bilgisayarın zayıfsa veya okul bilgisayarındaysan doğrudan tarayıcıda Linux/Docker/Python geliştirme yapmak.',
+        'İçinde hazır gelen Gemini CLI ile terminal üzerinden hızlı otomasyon ve kod denemeleri çalıştırmak.',
+      ],
+      en: [
+        'Code with Docker, Python, and Node directly in any browser without local setup.',
+        'Run terminal workflows and Gemini CLI inside a clean persistent Linux sandbox.',
+      ],
+    },
+    honestLimit: {
+      tr: '7/24 açık kalan üretim sunucusu değildir; tarayıcıyı kapatıp hareketsiz kalınca makine uyur (yalnız `$HOME` içindeki dosyaların korunur).',
+      en: 'Not an always-on production server—VMs sleep after inactivity and only files inside `$HOME` persist.',
+    },
+    pairsWith: ['gemini-cli', 'bigquery-sandbox', 'firebase'],
+  },
+  {
+    id: 'gemini-cli',
+    name: 'Gemini CLI',
+    url: 'https://github.com/google-gemini/gemini-cli',
+    category: 'dev',
+    roles: ['dev'],
+    pricingTier: 'freemium',
+    cardRequired: false,
+    sufficiency: 'standalone_pro',
+    status: 'active',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'Komut satırından doğrudan dosya okuyan, kod düzenleyen ve komut çalıştıran Apache 2.0 açık kaynak AI terminal ajanı.',
+      en: 'Open-source (Apache 2.0) terminal coding agent that brings Gemini directly into your shell for coding and automation.',
+    },
+    freeReality: {
+      tr: 'Açık kaynak ve ücretsiz kurulur (`npm install -g @google/gemini-cli`); kişisel Google hesabıyla ücretsiz giriş kotası verir, yoğun kullanımda API/Pro ölçeğine geçilebilir.',
+      en: 'Open-source and free to install (`npm install -g @google/gemini-cli`) with free personal Google login quotas; heavy usage scales via API or paid plans.',
+    },
+    replaces: ['Claude Code', 'Aider'],
+    searchKeywords: {
+      tr: ['terminal ai', 'cli ajan', 'komut satırı kodlama', 'açık kaynak kod ajanı', 'claude code alternatifi'],
+      en: ['terminal agent', 'cli coding', 'open source ai cli', 'claude code alternative', 'shell agent'],
+    },
+    useCases: {
+      tr: [
+        'IDE açmadan doğrudan terminalde log incelemek, toplu dosya refactor etmek veya test çalıştırmak.',
+        'Google Cloud Shell içinde sıfır kurulumla hızlı repo analizi yapmak.',
+      ],
+      en: [
+        'Inspect logs, refactor repositories, and run tests straight from your shell without opening a heavy IDE.',
+        'Pair with Google Cloud Shell for instant browser-based agentic coding.',
+      ],
+    },
+    honestLimit: {
+      tr: 'Görsel tarayıcı kontrolü veya çoklu paralel ajan arayüzü için masaüstü Google Antigravity çok daha kapsamlıdır.',
+      en: 'For visual browser verification and multi-agent orchestration, full Google Antigravity provides a much richer workspace.',
+    },
+    pairsWith: ['google-cloud-shell', 'google-antigravity', 'google-ai-studio'],
+  },
+  {
+    id: 'mediapipe-studio',
+    name: 'MediaPipe Studio',
+    url: 'https://mediapipe-studio.webapps.google.com',
+    category: 'dev',
+    roles: ['dev', 'student'],
+    pricingTier: 'free',
+    cardRequired: false,
+    sufficiency: 'standalone_mid',
+    status: 'active',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'El hareketi, yüz ağı (face mesh), poz algılama ve nesne tespitini tarayıcıda gerçek zamanlı test edip koda aktaran AI Edge aracı.',
+      en: 'Browser studio for testing and customizing on-device vision/audio ML tasks—hand tracking, face mesh, pose, and object detection.',
+    },
+    freeReality: {
+      tr: 'Tamamen ücretsiz ve açık kaynaklı (Apache 2.0) cihaz-içi çalışır; API faturası veya bulut sunucu maliyeti çıkarmaz.',
+      en: '100% free and open-source (Apache 2.0); runs locally on-device with zero per-call cloud API bills.',
+    },
+    replaces: ['Roboflow', 'AWS Rekognition'],
+    searchKeywords: {
+      tr: ['el takibi', 'yüz algılama', 'görüntü işleme', 'computer vision', 'pose detection', 'on-device ai', 'mediapipe'],
+      en: ['hand tracking', 'face mesh', 'pose detection', 'computer vision', 'on-device ml', 'edge ai'],
+    },
+    useCases: {
+      tr: [
+        'Web kamerasıyla el hareketine göre kontrol edilen etkileşimli web veya oyun prototipi yapmak.',
+        'Bitirme projesi için sıfır sunucu maliyetiyle gerçek zamanlı poz/nesne tanıma eklemek.',
+      ],
+      en: [
+        'Build gesture-controlled web apps or interactive installations using a standard webcam.',
+        'Ship real-time pose or object detection in web/mobile apps with zero inference server costs.',
+      ],
+    },
+    honestLimit: {
+      tr: 'Özel endüstriyel defect tespiti gibi sıfırdan büyük veriyle özel model eğitimi gerekiyorsa PyTorch/YOLO + özel GPU gerekir.',
+      en: 'For specialized industrial vision models trained from scratch, you still need custom PyTorch/YOLO pipelines.',
+    },
+    pairsWith: ['teachable-machine', 'google-colab', 'google-antigravity'],
+  },
+  {
+    id: 'google-dataset-search',
+    name: 'Google Dataset Search',
+    url: 'https://datasetsearch.research.google.com',
+    category: 'data',
+    roles: ['data', 'student'],
+    pricingTier: 'free',
+    cardRequired: false,
+    sufficiency: 'standalone_pro',
+    status: 'active',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'Üniversite, devlet ve açık veri portallarındaki milyonlarca veri setini tek arama motorunda format ve lisansına göre bulur.',
+      en: 'Dedicated search engine indexing millions of open datasets across universities, governments, and repositories by format and license.',
+    },
+    freeReality: {
+      tr: 'Tamamen ücretsizdir; giriş, kredi kartı veya sorgu kotası yoktur.',
+      en: '100% free with no login, credit card, or search limits.',
+    },
+    replaces: ['Statista', 'Data.world'],
+    searchKeywords: {
+      tr: ['açık veri', 'veri seti arama', 'csv bul', 'resmi istatistik', 'ekonomi verisi', 'dataset'],
+      en: ['open data', 'dataset search', 'public datasets', 'government statistics', 'csv finder'],
+    },
+    useCases: {
+      tr: [
+        'Kaggle’da herkesin kullandığı klişe Titanic/Iris setleri yerine özgün devlet veya akademik veri seti bulmak.',
+        'İndirme formatı (CSV/JSON) ve ticari kullanım lisansına göre kaynak filtrelemek.',
+      ],
+      en: [
+        'Discover unique government and academic datasets beyond overused Kaggle starter files.',
+        'Filter directly by downloadable format (CSV/JSON) and open usage rights.',
+      ],
+    },
+    honestLimit: {
+      tr: 'Veri setlerini kendisi barındırmaz, kaynak siteye yönlendirir; bazı akademik kaynaklar üyelik veya temizleme eforu isteyebilir.',
+      en: 'Indexes external repositories rather than hosting files directly—some linked portals require registration or cleanup.',
+    },
+    pairsWith: ['bigquery-sandbox', 'kaggle', 'looker-studio'],
+  },
+  {
+    id: 'teachable-machine',
+    name: 'Teachable Machine',
+    url: 'https://teachablemachine.withgoogle.com',
+    category: 'data',
+    roles: ['student', 'dev', 'design'],
+    pricingTier: 'free',
+    cardRequired: false,
+    sufficiency: 'standalone_mid',
+    status: 'active',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'Tek satır kod yazmadan web kamerası, mikrofon veya görsellerle kendi AI sınıflandırma modelini tarayıcıda eğitir.',
+      en: 'No-code browser trainer to build image, sound, or pose classification ML models and export them to TensorFlow.js or TFLite.',
+    },
+    freeReality: {
+      tr: 'Tamamen ücretsiz ve kartsızdır; eğitim tarayıcı içinde çalışır, modeller TensorFlow.js / Keras / TFLite olarak indirilebilir.',
+      en: '100% free and card-free; trains locally in your browser and exports cleanly to TensorFlow.js, Keras, or TFLite.',
+    },
+    replaces: ['Lobe', 'Edge Impulse'],
+    searchKeywords: {
+      tr: ['kodsuz yapay zeka', 'model eğitme', 'görüntü sınıflandırma', 'ses tanıma', 'öğrenci ai projesi', 'tensorflow'],
+      en: ['no-code ml', 'train model', 'image classifier', 'sound recognition', 'tensorflow.js'],
+    },
+    useCases: {
+      tr: [
+        'Ders veya hackathon projesi için 10 dakikada ürün/el işareti/ses tanıyan çalışan AI modeli çıkarmak.',
+        'Dışa aktarılan modeli p5.js, React veya Arduino/mobil projeye gömmek.',
+      ],
+      en: [
+        'Train a working image, audio, or pose classifier in 10 minutes for hackathons or class demos.',
+        'Export weights straight into React, p5.js, or mobile prototypes.',
+      ],
+    },
+    honestLimit: {
+      tr: 'Hafif sınıflandırma (classification) için uygundur; karmaşık nesne konumu (bounding box) veya büyük üretim veri setlerinde Colab/PyTorch gerekir.',
+      en: 'Built for lightweight classification—graduate to Colab/PyTorch for object detection or large production datasets.',
+    },
+    pairsWith: ['mediapipe-studio', 'google-colab'],
+  },
+  {
+    id: 'google-earth-engine',
+    name: 'Google Earth Engine',
+    url: 'https://earthengine.google.com',
+    category: 'data',
+    roles: ['data', 'student'],
+    pricingTier: 'cloud_free',
+    cardRequired: false,
+    sufficiency: 'standalone_pro',
+    status: 'active',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'Petabaytlarca uydu görüntüsü ve iklim verisi üzerinde tarayıcıda coğrafi/çevresel büyük veri analizi yapar.',
+      en: 'Planetary-scale geospatial analysis platform over petabytes of satellite imagery and climate datasets in the browser.',
+    },
+    freeReality: {
+      tr: 'Akademik, araştırma, bireysel ve kâr amacı gütmeyen projelerde aylık ücretsiz hesaplama kotasıyla (EECU) kartsız kullanılır; kota aşılınca hız düşer. Ticari kullanım ücretli plan ister.',
+      en: 'Free for academic, research, individual, and nonprofit projects under a monthly EECU quota (throttles if exceeded). Commercial use requires paid plans.',
+    },
+    replaces: ['ArcGIS Online', 'Planet Labs'],
+    searchKeywords: {
+      tr: ['uydu verisi', 'cbs', 'gis', 'iklim analizi', 'harita veri analizi', 'uzaktan algılama', 'geospatial'],
+      en: ['satellite data', 'gis', 'geospatial', 'climate analysis', 'remote sensing', 'earth engine'],
+    },
+    useCases: {
+      tr: [
+        'Yıllar içindeki orman kaybı, kuraklık, kentleşme veya tarım verimliliğini gerçek uydu verisiyle analiz etmek.',
+        'Coğrafya, çevre veya şehir planlama tezlerinde sıfır veri indirme maliyetiyle harita katmanı üretmek.',
+      ],
+      en: [
+        'Analyze deforestation, urban growth, drought, or crop health across decades of satellite archives.',
+        'Run heavy geospatial scripts without downloading terabytes of imagery locally.',
+      ],
+    },
+    honestLimit: {
+      tr: 'JavaScript veya Python API öğrenme eğrisi vardır ve geleneksel masaüstü harita çizimi için QGIS hâlâ tamamlayıcıdır.',
+      en: 'Requires learning its JS/Python API; pair with QGIS for traditional desktop cartography and print map layouts.',
+    },
+    pairsWith: ['google-colab', 'google-earth-studio', 'google-dataset-search'],
+  },
+  {
+    id: 'squoosh',
+    name: 'Squoosh',
+    url: 'https://squoosh.app',
+    category: 'media',
+    roles: ['design', 'dev', 'creator'],
+    pricingTier: 'free',
+    cardRequired: false,
+    sufficiency: 'standalone_pro',
+    status: 'active',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'Chrome Labs ekibinin görselleri sunucuya yüklemeden tarayıcı içinde WebP/AVIF/JPEG’e sıkıştıran açık kaynak hız aracı.',
+      en: 'Open-source Chrome Labs image optimizer that compresses to WebP, AVIF, and MozJPEG locally in your browser with side-by-side diff.',
+    },
+    freeReality: {
+      tr: 'Tamamen ücretsiz, reklamsız, sınırsız ve %100 tarayıcı içi (WebAssembly) çalışır — fotoğrafların hiçbir sunucuya gitmez.',
+      en: '100% free, ad-free, unlimited, and runs entirely client-side via WebAssembly—your images never leave your device.',
+    },
+    replaces: ['TinyPNG Pro', 'ShortPixel'],
+    searchKeywords: {
+      tr: ['görsel sıkıştırma', 'webp çevir', 'avif', 'fotoğraf boyutu küçült', 'tinypng alternatifi', 'site hızlandırma'],
+      en: ['image compression', 'webp converter', 'avif', 'tinypng alternative', 'shrink png', 'web performance'],
+    },
+    useCases: {
+      tr: [
+        'Web sitesine veya bloga koyacağın 4 MB’lık ekran görüntüsünü kalite kaybı olmadan 120 KB WebP/AVIF’e indirmek.',
+        'Sürgülü kıyaslama ile sıkıştırma oranını gözle kontrol ederek en temiz görseli seçmek.',
+      ],
+      en: [
+        'Shrink heavy 4 MB PNGs down to crisp ~120 KB WebP/AVIF assets before shipping a site.',
+        'Visually compare codecs side-by-side with zero privacy risk.',
+      ],
+    },
+    honestLimit: {
+      tr: 'Tek seferde tek görsel odaklıdır; yüzlerce dosyayı toplu sıkıştırmak için Sharp (Node) veya ImageMagick gibi CLI araçları daha hızlıdır.',
+      en: 'Built for one-by-one visual tuning; use CLI pipelines like Sharp or ImageMagick for batch-compressing hundreds of images.',
+    },
+    pairsWith: ['pagespeed-insights', 'google-sites', 'google-fonts'],
+  },
+  {
+    id: 'google-pomelli',
+    name: 'Google Pomelli',
+    url: 'https://labs.google',
+    category: 'design',
+    roles: ['creator', 'design'],
+    pricingTier: 'freemium',
+    cardRequired: false,
+    sufficiency: 'prototype_boost',
+    status: 'labs',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'KOBİ, freelancer ve içerik üreticileri için web adresinden marka DNA’sını okuyup ürün görseli ve sosyal medya kampanyası üreten AI aracı.',
+      en: 'Google Labs & DeepMind marketing agent that extracts brand identity to generate product photos, social campaigns, and web drafts.',
+    },
+    freeReality: {
+      tr: 'Google Labs üzerinden kartsız denenebilir; bölgesel açılım ve deneysel kotalar dönemsel olarak değişmektedir.',
+      en: 'Accessible via Google Labs without a card; experimental quotas and regional rollout continue to evolve.',
+    },
+    replaces: ['Canva Magic Studio', 'AdCreative.ai'],
+    searchKeywords: {
+      tr: ['marka kiti', 'ürün fotoğrafı', 'sosyal medya kampanya', 'reklam görseli', 'kobi pazarlama', 'influencer'],
+      en: ['brand kit', 'product photography', 'social campaign', 'marketing ai', 'smb branding'],
+    },
+    useCases: {
+      tr: [
+        'Küçük bir e-ticaret ürünü veya freelancer hizmeti için hızlıca uyumlu sosyal medya görsel seti denemek.',
+        'Tutarlı renk ve tonla hızlı kampanya varyasyonları üretmek.',
+      ],
+      en: [
+        'Generate cohesive on-brand social campaign concepts for a small business or freelance offer.',
+        'Prototype styled product shots rapidly before booking a full shoot.',
+      ],
+    },
+    honestLimit: {
+      tr: 'Deneysel Labs ürünüdür ve Türkçe tipografi/detaylı baskı dosyalarında ince ayar gerektirir; son düzenleme için Canva/Figma kullan.',
+      en: 'Experimental Labs tool—always refine typography and final ad layouts in Figma or Canva before publishing.',
+    },
+    pairsWith: ['google-flow', 'google-stitch', 'google-trends'],
+  },
+  {
+    id: 'material-theme-builder',
+    name: 'Material Theme Builder',
+    url: 'https://materialthemebuilder.com',
+    category: 'design',
+    roles: ['design', 'dev'],
+    pricingTier: 'free',
+    cardRequired: false,
+    sufficiency: 'standalone_pro',
+    status: 'active',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'Tek ana marka renginden erişilebilir (WCAG kontrastlı) açık/koyu renk paletleri oluşturup CSS, Flutter ve Android kodu dışa aktarır.',
+      en: 'Generates accessible light/dark Material 3 color systems from a single seed color and exports CSS, Flutter, Compose, and Android tokens.',
+    },
+    freeReality: {
+      tr: 'Tamamen ücretsiz, girişsiz ve sınırsızdır; doğrudan tarayıcıda çalışır.',
+      en: '100% free, unlimited, and requires no sign-in.',
+    },
+    replaces: ['Coolors Pro', 'Realtime Colors'],
+    searchKeywords: {
+      tr: ['renk paleti', 'dark mode renk', 'tasarım token', 'css değişken', 'erişilebilir kontrast', 'material design'],
+      en: ['color palette', 'dark mode tokens', 'design system', 'css variables', 'accessible contrast', 'material 3'],
+    },
+    useCases: {
+      tr: [
+        'Bir web uygulaması için göz yormayan ve kontrastı garantili açık + koyu tema CSS tokenlarını saniyeler içinde çıkarmak.',
+        'Seçilen paleti gerçek kart, buton ve navigasyon önizlemesinde anında görmek.',
+      ],
+      en: [
+        'Derive balanced light and dark CSS color variables with guaranteed text contrast in seconds.',
+        'Preview brand colors live on realistic cards, buttons, and navigation surfaces.',
+      ],
+    },
+    honestLimit: {
+      tr: 'Material 3 renk algoritması bazen fazla yumuşak pastel tonlar üretebilir; marka karakteri için birincil vurgu rengini elle kilitlemen gerekir.',
+      en: 'Algorithmic tonal palettes can feel overly pastel—lock your primary brand hex manually when you need crisp contrast.',
+    },
+    pairsWith: ['google-fonts', 'google-stitch', 'google-antigravity'],
+  },
+  {
+    id: 'google-ngram-viewer',
+    name: 'Google Ngram Viewer',
+    url: 'https://books.google.com/ngrams/',
+    category: 'growth',
+    roles: ['student', 'creator', 'data'],
+    pricingTier: 'free',
+    cardRequired: false,
+    sufficiency: 'standalone_mid',
+    status: 'active',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: '1800’lerden bugüne milyonlarca taranmış kitapta bir kelimenin veya kavramın yüzyıllık yükseliş/düşüş grafiğini çizer.',
+      en: 'Plots historical frequency of words and concepts across millions of digitized books from the 1800s to today.',
+    },
+    freeReality: {
+      tr: 'Tamamen ücretsizdir; giriş, kart veya sorgu sınırı olmadan kullanılır.',
+      en: '100% free with no login, card, or query cap.',
+    },
+    replaces: ['Sketch Engine'],
+    searchKeywords: {
+      tr: ['kelime tarihi', 'kitap trendi', 'kültürel analiz', 'tarihsel grafik', 'sosyal bilimler', 'ngram'],
+      en: ['word history', 'book corpus', 'cultural trends', 'historical chart', 'linguistics', 'ngram'],
+    },
+    useCases: {
+      tr: [
+        'Video denemeleri, sunumlar veya sosyal bilimler ödevleri için bir kavramın tarihsel yükselişini görsel grafikle kanıtlamak.',
+        'İki ideoloji, teknoloji veya terimin kitap literatüründeki ağırlığını kıyaslamak.',
+      ],
+      en: [
+        'Add compelling historical charts to video essays, decks, or humanities papers.',
+        'Compare how competing concepts or technologies rose in published literature.',
+      ],
+    },
+    honestLimit: {
+      tr: 'Türkçe kitap korpusu İngilizce/Avrupa dilleri kadar geniş değildir ve internet/sosyal medya trendlerini değil basılı kitapları yansıtır (güncel arama için Google Trends kullan).',
+      en: 'Reflects published books (strongest in English/European languages), not live web search—use Google Trends for current demand.',
+    },
+    pairsWith: ['google-trends', 'google-scholar'],
+  },
+  {
+    id: 'rich-results-test',
+    name: 'Rich Results Test',
+    url: 'https://search.google.com/test/rich-results',
+    category: 'growth',
+    roles: ['dev', 'creator'],
+    pricingTier: 'free',
+    cardRequired: false,
+    sufficiency: 'standalone_pro',
+    status: 'active',
+    hiddenGem: true,
+    lastVerified: '2026-12-31',
+    summary: {
+      tr: 'Web sayfandaki JSON-LD / yapısal verinin Google aramada yıldız, SSS, ürün fiyatı gibi zengin sonuç çıkarıp çıkarmayacağını doğrular.',
+      en: 'Validates JSON-LD and structured data to check whether your pages qualify for Google Search rich snippets (FAQs, products, reviews).',
+    },
+    freeReality: {
+      tr: 'Tamamen ücretsizdir; giriş yapmadan canlı URL veya ham HTML/JSON-LD kodu yapıştırarak test edilir.',
+      en: '100% free—paste a public URL or raw HTML/JSON-LD snippet with no login required.',
+    },
+    replaces: ['Schema Pro', 'Screaming Frog'],
+    searchKeywords: {
+      tr: ['json-ld', 'schema test', 'zengin sonuç', 'teknik seo', 'yapısal veri', 'rich snippet'],
+      en: ['json-ld', 'schema markup', 'rich snippets', 'structured data', 'technical seo'],
+    },
+    useCases: {
+      tr: [
+        'Blog, ürün veya portföy sayfana eklediğin Schema.org JSON-LD kodunda sözdizimi hatası olup olmadığını canlıya almadan kontrol etmek.',
+        'Googlebot’un mobil görünümde sayfanı nasıl işlediğini (rendered HTML) incelemek.',
+      ],
+      en: [
+        'Catch Schema.org JSON-LD errors before deploying blog, product, or portfolio pages.',
+        'Inspect how Googlebot renders your page on mobile.',
+      ],
+    },
+    honestLimit: {
+      tr: 'Yalnızca yapısal veri uygunluğunu test eder; testten geçmek Google’ın mutlaka zengin sonuç göstereceğini garanti etmez (site otoritesi de gerekir).',
+      en: 'Confirms technical eligibility only—passing does not guarantee Google will display rich snippets in search results.',
+    },
+    pairsWith: ['search-console', 'pagespeed-insights'],
   },
 ];

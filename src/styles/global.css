@@ -106,10 +106,11 @@ a {
   width: 28px;
   height: 18px;
   display: block;
+  transform-origin: center;
 }
 
-.brand-group:hover .sbb-eye-lid {
-  animation: sbb-blink 360ms steps(1) 1;
+.brand-group:hover .brand-mascot-badge svg {
+  animation: sbb-flip 620ms cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
 .brand-title-row {
@@ -768,7 +769,13 @@ a {
   color: var(--primary-on);
 }
 
-/* Toggle Switch Row */
+/* Toggle Switch Stack */
+.switch-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .switch-row {
   display: flex;
   align-items: center;
@@ -791,6 +798,22 @@ a {
   font-size: 13px;
   font-weight: 700;
   color: var(--ink-primary);
+}
+
+.switch-title-gem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gem-count-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--primary-soft);
+  color: var(--primary-text);
 }
 
 .switch-sub {
@@ -945,6 +968,12 @@ a {
 .badge-neutral {
   background-color: var(--neutral-pill-bg);
   color: var(--neutral-pill-ink);
+}
+
+.badge-gem {
+  background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+  color: var(--primary-text);
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
 }
 
 .badge-match {
@@ -1543,14 +1572,15 @@ a {
   width: 30px;
   height: 19px;
   flex-shrink: 0;
+  transform-origin: center;
 }
 
 .sbb-eye-lid {
   opacity: 0;
 }
 
-.sbb-badge:hover .sbb-eye-lid {
-  animation: sbb-blink 360ms steps(1) 1;
+.sbb-badge:hover svg {
+  animation: sbb-flip 640ms cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
 .sbb-floating {
@@ -1590,9 +1620,167 @@ a {
   animation: fadeUp 180ms var(--ease-out);
 }
 
-@keyframes sbb-blink {
-  0%, 100% { opacity: 0; }
-  35%, 70% { opacity: 1; }
+/* Quick 3-Step Onboarding Tour */
+.tour-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background-color: var(--backdrop-overlay);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  animation: fadeIn 160ms var(--ease-out);
+}
+
+.tour-card {
+  width: min(440px, 100%);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 24px 60px -16px rgba(16, 24, 40, 0.28);
+  padding: var(--space-6);
+  animation: tourPop 200ms var(--ease-out);
+}
+
+.tour-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.tour-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--primary-text);
+}
+
+.tour-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.tour-close-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--ink-primary);
+}
+
+.tour-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.tour-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--primary-soft);
+  color: var(--primary-text);
+  margin-bottom: 4px;
+}
+
+.tour-heading {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+}
+
+.tour-body {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.tour-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: var(--space-5) 0;
+}
+
+.tour-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--border-strong);
+  transition: width 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.tour-dot.is-active {
+  width: 24px;
+  background-color: var(--primary);
+}
+
+.tour-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.tour-skip-btn {
+  border: 0;
+  background: transparent;
+  padding: 6px 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.tour-skip-btn:hover {
+  color: var(--ink-primary);
+}
+
+.tour-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@keyframes sbb-flip {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  35% {
+    transform: translateY(-4px) rotate(175deg) scale(1.08);
+  }
+  75% {
+    transform: translateY(-1px) rotate(366deg) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg) scale(1);
+  }
+}
+
+@keyframes tourPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 @keyframes fadeIn {

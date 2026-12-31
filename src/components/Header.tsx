@@ -1,4 +1,4 @@
-import { Download, Moon, Sun } from 'lucide-react';
+import { CircleHelp, Download, Moon, Sun } from 'lucide-react';
 import { UI_COPY } from '../data/i18n';
 import type { Lang } from '../types/catalog';
 import { PixelSealMark } from './PixelSeal';
@@ -10,6 +10,7 @@ interface HeaderProps {
   onToggleLang: (next: Lang) => void;
   onToggleTheme: () => void;
   onInstall: () => void;
+  onOpenGuide: () => void;
 }
 
 export function Header({
@@ -19,6 +20,7 @@ export function Header({
   onToggleLang,
   onToggleTheme,
   onInstall,
+  onOpenGuide,
 }: HeaderProps) {
   const copy = UI_COPY[lang];
 
@@ -51,6 +53,16 @@ export function Header({
               <span>{copy.installApp}</span>
             </button>
           )}
+
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onOpenGuide}
+            aria-label={copy.guideButton}
+            title={copy.guideButton}
+          >
+            <CircleHelp size={17} />
+          </button>
 
           <div className="lang-toggle" role="group" aria-label="Language switch">
             <button

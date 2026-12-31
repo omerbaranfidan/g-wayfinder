@@ -39,6 +39,14 @@ describe('searchTools', () => {
     expect(searchTools(TOOLS, 'Opal', 'en')[0].tool.id).toBe('gemini-gems');
   });
 
+  it('finds newly added niche hidden gems accurately', () => {
+    expect(searchTools(TOOLS, 'ücretsiz linux', 'tr')[0].tool.id).toBe('google-cloud-shell');
+    expect(searchTools(TOOLS, 'TinyPNG', 'en')[0].tool.id).toBe('squoosh');
+    expect(searchTools(TOOLS, 'patent arama', 'tr')[0].tool.id).toBe('google-patents');
+    expect(searchTools(TOOLS, 'kodsuz yapay zeka', 'tr')[0].tool.id).toBe('teachable-machine');
+    expect(searchTools(TOOLS, 'json-ld', 'en')[0].tool.id).toBe('rich-results-test');
+  });
+
   it('returns all tools when query is empty', () => {
     expect(searchTools(TOOLS, '   ', 'tr')).toHaveLength(TOOLS.length);
   });
@@ -49,9 +57,11 @@ describe('catalog integrity', () => {
   const roleIds = new Set(ROLES.map((r) => r.id));
   const categoryIds = new Set(CATEGORIES.map((c) => c.id));
 
-  it('keeps exactly 27 unique, verified tools with complete TR/EN fields', () => {
-    expect(TOOLS).toHaveLength(27);
-    expect(toolIds.size).toBe(27);
+  it('keeps exactly 42 unique, verified tools with complete TR/EN fields', () => {
+    expect(TOOLS).toHaveLength(42);
+    expect(toolIds.size).toBe(42);
+    const gemCount = TOOLS.filter((t) => t.hiddenGem).length;
+    expect(gemCount).toBe(20);
 
     for (const tool of TOOLS) {
       expect(tool.url.startsWith('https://')).toBe(true);

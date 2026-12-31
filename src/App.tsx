@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CategorySidebar, RoleTabs } from './components/FilterWorkbench';
 import { Header } from './components/Header';
 import { HeroSearchBar } from './components/HeroSearchBar';
+import { OnboardingTour } from './components/OnboardingTour';
 import { PinnedShelf } from './components/PinnedShelf';
 import { SealedBadge, SealedFooter } from './components/SealedFooter';
 import { ToolCard } from './components/ToolCard';
@@ -19,6 +20,7 @@ const STORAGE_KEYS = {
   pins: 'gwf-pinned-tools-v1',
   lang: 'gwf-lang-v1',
   theme: 'gwf-theme-v1',
+  tourDone: 'gwf-tour-done-v1',
 };
 
 interface BeforeInstallPromptEvent extends Event {
@@ -61,6 +63,14 @@ function readInitialPins(): string[] {
   }
 }
 
+function readShouldShowTour(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_KEYS.tourDone) !== '1';
+  } catch {
+    return false;
+  }
+}
+
 export function App() {
   const [lang, setLang] = useState<Lang>(readInitialLang);
   const [theme, setTheme] = useState<'light' | 'dark'>(readInitialTheme);
@@ -69,8 +79,10 @@ export function App() {
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
   const [selectedPricing, setSelectedPricing] = useState<PricingTier | 'all'>('all');
   const [noCardOnly, setNoCardOnly] = useState(false);
+  const [hiddenGemsOnly, setHiddenGemsOnly] = useState(false);
   const [pinnedIds, setPinnedIds] = useState<string[]>(readInitialPins);
   const [activeToolId, setActiveToolId] = useState<string | null>(null);
+  const [showTour, setShowTour] = useState<boolean>(readShouldShowTour);
   const [toast, setToast] = useState<string | null>(null);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
@@ -122,14 +134,14 @@ export function App() {
         target?.tagName === 'INPUT' ||
         target?.tagName === 'TEXTAREA' ||
         target?.isContentEditable;
-      if (e.key === '/' && !isEditable && !activeToolId) {
+      if (e.key === '/' && !isEditable && !activeToolId && !showTour) {
         e.preventDefault();
         searchInputRef.current?.focus();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeToolId]);
+  }, [activeToolId, showTour]);
 
   useEffect(() => {
     const handleInstallPrompt = (e: Event) => {
@@ -144,6 +156,15 @@ export function App() {
     setToast(message);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToast(null), 2800);
+  };
+
+  const handleCloseTour = () => {
+    setShowTour(false);
+    try {
+      localStorage.setItem(STORAGE_KEYS.tourDone, '1');
+    } catch {
+      // ignore
+    }
   };
 
   const handleTogglePin = (toolId: string) => {
@@ -231,15 +252,21 @@ export function App() {
     return counts;
   }, [roleFiltered]);
 
+  const hiddenGemsCount = useMemo(
+    () => roleFiltered.filter(({ tool }) => Boolean(tool.hiddenGem)).length,
+    [roleFiltered],
+  );
+
   const visibleMatches = useMemo(
     () =>
       roleFiltered.filter(({ tool }) => {
         if (selectedCategory !== 'all' && tool.category !== selectedCategory) return false;
         if (selectedPricing !== 'all' && tool.pricingTier !== selectedPricing) return false;
         if (noCardOnly && tool.cardRequired) return false;
+        if (hiddenGemsOnly && !tool.hiddenGem) return false;
         return true;
       }),
-    [roleFiltered, selectedCategory, selectedPricing, noCardOnly],
+    [roleFiltered, selectedCategory, selectedPricing, noCardOnly, hiddenGemsOnly],
   );
 
   const pinnedTools = useMemo(
@@ -260,7 +287,8 @@ export function App() {
     selectedRole !== 'all' ||
     selectedCategory !== 'all' ||
     selectedPricing !== 'all' ||
-    noCardOnly;
+    noCardOnly ||
+    hiddenGemsOnly;
 
   const resetFilters = () => {
     setQuery('');
@@ -268,6 +296,7 @@ export function App() {
     setSelectedCategory('all');
     setSelectedPricing('all');
     setNoCardOnly(false);
+    setHiddenGemsOnly(false);
   };
 
   return (
@@ -279,6 +308,7 @@ export function App() {
         onToggleLang={setLang}
         onToggleTheme={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
         onInstall={handleInstall}
+        onOpenGuide={() => setShowTour(true)}
       />
 
       <main>
@@ -329,10 +359,13 @@ export function App() {
                 selectedCategory={selectedCategory}
                 selectedPricing={selectedPricing}
                 noCardOnly={noCardOnly}
+                hiddenGemsOnly={hiddenGemsOnly}
+                hiddenGemsCount={hiddenGemsCount}
                 categoryCounts={categoryCounts}
                 onSelectCategory={setSelectedCategory}
                 onSelectPricing={setSelectedPricing}
                 onToggleNoCard={() => setNoCardOnly((prev) => !prev)}
+                onToggleHiddenGems={() => setHiddenGemsOnly((prev) => !prev)}
               />
 
               <div>
@@ -377,6 +410,8 @@ export function App() {
 
       <SealedFooter lang={lang} />
       <SealedBadge floating />
+
+      <OnboardingTour lang={lang} open={showTour} onClose={handleCloseTour} />
 
       <ToolDrawer
         lang={lang}

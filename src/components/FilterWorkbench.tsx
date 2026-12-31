@@ -4,6 +4,7 @@ import {
   Code2,
   Database,
   PenTool,
+  Sparkles,
   TrendingUp,
 } from 'lucide-react';
 import { UI_COPY } from '../data/i18n';
@@ -27,12 +28,15 @@ interface FilterWorkbenchProps {
   selectedCategory: CategoryId | 'all';
   selectedPricing: PricingTier | 'all';
   noCardOnly: boolean;
+  hiddenGemsOnly: boolean;
+  hiddenGemsCount: number;
   roleCounts: Record<RoleId | 'all', number>;
   categoryCounts: Record<CategoryId | 'all', number>;
   onSelectRole: (role: RoleId | 'all') => void;
   onSelectCategory: (cat: CategoryId | 'all') => void;
   onSelectPricing: (pricing: PricingTier | 'all') => void;
   onToggleNoCard: () => void;
+  onToggleHiddenGems: () => void;
 }
 
 export function RoleTabs({
@@ -77,10 +81,13 @@ export function CategorySidebar({
   selectedCategory,
   selectedPricing,
   noCardOnly,
+  hiddenGemsOnly,
+  hiddenGemsCount,
   categoryCounts,
   onSelectCategory,
   onSelectPricing,
   onToggleNoCard,
+  onToggleHiddenGems,
 }: Omit<FilterWorkbenchProps, 'selectedRole' | 'roleCounts' | 'onSelectRole'>) {
   const copy = UI_COPY[lang];
 
@@ -145,21 +152,43 @@ export function CategorySidebar({
 
       <div className="sidebar-divider" aria-hidden="true" />
 
-      <button
-        type="button"
-        role="switch"
-        aria-checked={noCardOnly}
-        className={`switch-row ${noCardOnly ? 'is-on' : ''}`}
-        onClick={onToggleNoCard}
-      >
-        <span className="switch-copy">
-          <span className="switch-title">{copy.noCardTitle}</span>
-          <span className="switch-sub">{copy.noCardSub}</span>
-        </span>
-        <span className="switch-track" aria-hidden="true">
-          <span className="switch-thumb" />
-        </span>
-      </button>
+      <div className="switch-stack">
+        <button
+          type="button"
+          role="switch"
+          aria-checked={noCardOnly}
+          className={`switch-row ${noCardOnly ? 'is-on' : ''}`}
+          onClick={onToggleNoCard}
+        >
+          <span className="switch-copy">
+            <span className="switch-title">{copy.noCardTitle}</span>
+            <span className="switch-sub">{copy.noCardSub}</span>
+          </span>
+          <span className="switch-track" aria-hidden="true">
+            <span className="switch-thumb" />
+          </span>
+        </button>
+
+        <button
+          type="button"
+          role="switch"
+          aria-checked={hiddenGemsOnly}
+          className={`switch-row ${hiddenGemsOnly ? 'is-on' : ''}`}
+          onClick={onToggleHiddenGems}
+        >
+          <span className="switch-copy">
+            <span className="switch-title switch-title-gem">
+              <Sparkles size={13} color="var(--primary-text)" aria-hidden="true" />
+              <span>{copy.hiddenGemsTitle}</span>
+              <span className="gem-count-pill tabular-nums">{hiddenGemsCount}</span>
+            </span>
+            <span className="switch-sub">{copy.hiddenGemsSub}</span>
+          </span>
+          <span className="switch-track" aria-hidden="true">
+            <span className="switch-thumb" />
+          </span>
+        </button>
+      </div>
     </aside>
   );
 }

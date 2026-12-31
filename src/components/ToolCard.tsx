@@ -4,20 +4,30 @@ import {
   BarChart3,
   BookOpen,
   Bot,
+  Camera,
+  CheckCircle2,
   Clapperboard,
   Cloud,
   Code2,
+  Compass,
   Cpu,
   Database,
+  FileCode2,
   FileSearch,
   Flame,
   Gauge,
   Globe,
   GraduationCap,
+  Headphones,
+  ImageDown,
   LayoutGrid,
+  LineChart,
+  Megaphone,
   Music,
+  Palette,
   PenTool,
   Pin,
+  Scale,
   Search,
   Sparkles,
   Terminal,
@@ -58,6 +68,21 @@ const TOOL_ICON_MAP: Record<string, typeof BookOpen> = {
   'search-console': Search,
   'google-analytics-4': BarChart3,
   'pagespeed-insights': Gauge,
+  'google-illuminate': Headphones,
+  'google-learn-about': Compass,
+  'google-patents': Scale,
+  'fact-check-explorer': CheckCircle2,
+  'google-cloud-shell': Terminal,
+  'gemini-cli': Code2,
+  'mediapipe-studio': Camera,
+  'google-dataset-search': Database,
+  'teachable-machine': Cpu,
+  'google-earth-engine': Globe,
+  squoosh: ImageDown,
+  'google-pomelli': Megaphone,
+  'material-theme-builder': Palette,
+  'google-ngram-viewer': LineChart,
+  'rich-results-test': FileCode2,
 };
 
 const CATEGORY_FALLBACK_ICON: Record<CategoryId, typeof BookOpen> = {
@@ -125,6 +150,9 @@ export function ToolCard({
               <span className="badge badge-neutral">
                 {SUFFICIENCY_SHORT_LABELS[tool.sufficiency][lang]}
               </span>
+              {tool.hiddenGem && (
+                <span className="badge badge-gem">{copy.hiddenGemBadge}</span>
+              )}
               {matchedLegacy && (
                 <span className="badge badge-match">
                   {copy.legacyMatchPrefix} {matchedLegacy} → {tool.name}

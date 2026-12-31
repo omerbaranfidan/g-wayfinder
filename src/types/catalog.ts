@@ -30,6 +30,7 @@ export interface ToolItem {
   cardRequired: boolean;
   sufficiency: SufficiencyLevel;
   status: ToolStatus;
+  hiddenGem?: boolean;
   lastVerified: '2026-12-31';
   summary: LocalizedText;
   freeReality: LocalizedText;

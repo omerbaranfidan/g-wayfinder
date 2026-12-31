@@ -23,14 +23,15 @@ Google offers strong AI, research, data, coding, media, and analytics tools—bu
 
 Instead of dumping 100 random links into an `awesome-google` list, **G-Wayfinder** is designed from a product & business-analyst perspective around **real user needs**:
 
-- **27 curated, 2026-verified tools** — no Gmail, Maps, or YouTube filler.
-- **Two-axis navigation** — filter by **5 roles** (Student, Developer, Data & BI, Creator, Design/Freelance) and **6 navigator topics** (Research, Code & AI, Data & BI, Media, Design & Web, Growth & SEO).
+- **42 curated, 2026-verified tools (including 20 Hidden Gems)** — no Gmail, Maps, or YouTube filler; surfaces lesser-known tools like Cloud Shell, Squoosh, Teachable Machine, MediaPipe Studio, Google Patents, Dataset Search, Illuminate, and Material Theme Builder.
+- **Two-axis navigation + Hidden Gems** — filter by **5 roles** (Student, Developer, Data & BI, Creator, Design/Freelance), **6 navigator topics**, **No Credit Card**, and a one-click **Hidden Gems** toggle.
+- **30-Second Quick Guide** — calm 3-step first-visit onboarding (re-openable from the header `?` button) so new visitors know how to search, filter, and pin immediately.
 - **Honest Free-Tier Reality** — every card and detail drawer states actual quotas, rolling windows, expiration rules (e.g. BigQuery Sandbox 60-day table TTL), prototype limits (e.g. AppSheet 10 test users), and whether a credit card is required.
 - **Honest Limits & External Pairing** — candidly marks where Google falls short (e.g. DaVinci Resolve/CapCut for real editing, Figma for design systems, Power BI + Excel for corporate BI, Unity/Godot for 3D games).
 - **Zero-API Smart Search** — client-side, instant, diacritic-insensitive TR/EN search routing tasks, competitors (`Perplexity`, `Tableau`, `Runway`), and **retired Google tool names** (`Whisk`, `MusicFX`, `Jules`, `Opal`).
 - **6 Ready-Made Workflow Recipes** — step-by-step tool chains you can inspect or pin in one click.
 - **My Core 8 (`localStorage`)** — personal one-click launcher stored strictly in your browser.
-- **Modern SaaS Theme & PWA** — clean light/dark interface (`#FFFFFF` / `#F6F7FB` & `#11131B` / `#191B23`, `#004AC6` primary, `#943700` reality callouts), installable offline-ready shell, top-left pixel seal mascot, and blinking `sealed by baran` badge linking to LinkedIn.
+- **Modern SaaS Theme & PWA** — clean light/dark interface (`#FFFFFF` / `#F6F7FB` & `#11131B` / `#191B23`, `#004AC6` primary, `#943700` reality callouts), installable offline-ready shell, top-left pixel seal mascot, and playful 360° flip `sealed by baran` badge linking to LinkedIn.
 
 ### Live Demo
 > Live GitHub Pages demo URL will be added here after deployment approval.
@@ -65,14 +66,15 @@ Google’ın yapay zeka, araştırma, veri, yazılım, medya ve analitik araçla
 
 100 kuru link yığan klasik listeler yerine **G-Wayfinder**, doğrudan **ihtiyaç ve rol odaklı** bir navigasyon deneyimi sunar:
 
-- **27 doğrulanmış 2026 aracı** — Gmail, Haritalar veya YouTube kalabalığı yok.
-- **İki eksenli gezinme** — **5 hedef rol** (Öğrenci, Yazılımcı, Veri & Analiz, İçerik/Influencer, Tasarım/Freelancer) × **6 ana başlık** (Araştırma, Kod & AI, Veri & BI, Medya, Tasarım & Web, Büyüme & SEO).
+- **42 doğrulanmış 2026 aracı (20 Gizli Cevher dahil)** — Gmail, Haritalar veya YouTube kalabalığı yok; Cloud Shell, Squoosh, Teachable Machine, MediaPipe Studio, Google Patents, Dataset Search, Illuminate ve Material Theme Builder gibi az bilinen cevherler tek yerde.
+- **İki eksenli gezinme + Gizli Cevherler** — **5 hedef rol** × **6 ana başlık** + **Kredi Kartsız** ve tek tık **Gizli Cevherler** anahtarı.
+- **30 Saniyelik İlk Rehber** — yormayan 3 adımlı ilk açılış yönlendiricisi (üstteki `?` düğmesinden istenince tekrar açılabilir).
 - **Ücretsiz Plan Gerçeği** — her kartta gerçek kotalar, yenilenme süreleri, 60 gün silinme (BigQuery Sandbox) veya 10 test kullanıcısı (AppSheet) gibi kısıtlar ve kredi kartı şartı açıkça yazar.
 - **Dürüst Sınır & Takviye Notu** — Google’ın yetmediği yerler saklanmaz (gerçek kurgu için DaVinci Resolve/CapCut, tasarım sistemi için Figma, Türkiye İK/BI piyasası için Power BI + Excel, 3B oyun için Unity/Godot).
 - **Sıfır-API Akıllı Arama** — Türkçe karakter duyarsız, anlık arama; problem kelimelerini, ücretli rakipleri (`Perplexity`, `Tableau`, `Runway`) ve **kapanan/birleşen eski Google adlarını** (`Whisk`, `MusicFX`, `Jules`, `Opal`) doğru aktif araca yönlendirir.
 - **6 Hazır İş Akışı Reçetesi** — hedefe göre numaralandırılmış araç zincirleri ve tek tıkla sabitleme.
 - **Benim Çekirdek 8’lim (`localStorage`)** — şifresiz, tamamen tarayıcında saklanan kişisel başlatıcı rafı.
-- **Modern Arayüz & PWA** — açık/koyu tema destekli ferah SaaS tasarımı (`#FFFFFF` / `#F6F7FB` ve `#11131B` / `#191B23`), sol üstte 8-bit piksel fok logosu, masaüstüne kurulabilir PWA ve LinkedIn’e bağlı göz kırpan `sealed by baran` mührü.
+- **Modern Arayüz & PWA** — açık/koyu tema destekli ferah SaaS tasarımı (`#FFFFFF` / `#F6F7FB` ve `#11131B` / `#191B23`), sol üstte 8-bit piksel fok logosu, masaüstüne kurulabilir PWA ve üzerine gelince takla atan, LinkedIn’e bağlı `sealed by baran` mührü.
 
 ### Kurulum
 ```bash

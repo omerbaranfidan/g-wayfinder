@@ -27,6 +27,16 @@ interface UIStrings {
   allPricing: string;
   noCardTitle: string;
   noCardSub: string;
+  hiddenGemsTitle: string;
+  hiddenGemsSub: string;
+  hiddenGemBadge: string;
+  guideButton: string;
+  tourTitle: string;
+  tourSkip: string;
+  tourBack: string;
+  tourNext: string;
+  tourFinish: string;
+  tourSteps: { title: string; body: string }[];
   clearFilters: string;
   resultsCount: (shown: number, total: number) => string;
   emptyTitle: string;
@@ -95,6 +105,29 @@ export const UI_COPY: Record<Lang, UIStrings> = {
     allPricing: 'Tümü',
     noCardTitle: 'Kredi Kartsız',
     noCardSub: 'Kart/fatura isteyen araçları gizle',
+    hiddenGemsTitle: 'Gizli Cevherler',
+    hiddenGemsSub: 'Sadece az bilinen niş araçları göster',
+    hiddenGemBadge: 'Niş Cevher',
+    guideButton: 'Rehber',
+    tourTitle: '30 Saniyede G-Wayfinder',
+    tourSkip: 'Geç',
+    tourBack: 'Geri',
+    tourNext: 'İleri',
+    tourFinish: 'Başla',
+    tourSteps: [
+      {
+        title: 'Araç adını değil, ihtiyacını yaz',
+        body: '“ücretsiz SQL”, “Perplexity” veya eski ad olan “Whisk” yaz; seni en doğru aktif Google aracına yönlendirir.',
+      },
+      {
+        title: 'Rolünü, planını ve Gizli Cevherleri süz',
+        body: 'Üstten rolünü, soldan başlığını seç. “Kredi Kartsız” ve “Gizli Cevherler” anahtarlarıyla keşif yap.',
+      },
+      {
+        title: 'Gerçek sınırları gör & Çekirdek 8’lini kur',
+        body: 'Her kartta ücretsiz plan gerçeği ve dürüst sınır notu var. Sık kullandıklarını sabitle, tek tıkla aç.',
+      },
+    ],
     clearFilters: 'Filtreleri sıfırla',
     resultsCount: (shown, total) => (shown === total ? `${total} araç` : `${shown} / ${total} araç`),
     emptyTitle: 'Eşleşen araç bulunamadı',
@@ -165,6 +198,29 @@ export const UI_COPY: Record<Lang, UIStrings> = {
     allPricing: 'All',
     noCardTitle: 'No Credit Card',
     noCardSub: 'Hide billing-required tools',
+    hiddenGemsTitle: 'Hidden Gems',
+    hiddenGemsSub: 'Show lesser-known niche tools only',
+    hiddenGemBadge: 'Hidden Gem',
+    guideButton: 'Guide',
+    tourTitle: 'G-Wayfinder in 30 Seconds',
+    tourSkip: 'Skip',
+    tourBack: 'Back',
+    tourNext: 'Next',
+    tourFinish: 'Start exploring',
+    tourSteps: [
+      {
+        title: 'Search by task or competitor',
+        body: 'Type “free SQL”, “Perplexity”, or retired names like “Whisk” to jump straight to the right active Google tool.',
+      },
+      {
+        title: 'Filter by role, plan & Hidden Gems',
+        body: 'Pick your role above and topic on the left. Toggle “No Credit Card” or “Hidden Gems” to uncover niche finds.',
+      },
+      {
+        title: 'Read honest limits & pin My Core 8',
+        body: 'Every card reveals real free-tier caps and where Google falls short. Pin your favorites for a one-click launcher.',
+      },
+    ],
     clearFilters: 'Reset filters',
     resultsCount: (shown, total) => (shown === total ? `${total} tools` : `${shown} / ${total} tools`),
     emptyTitle: 'No matching tools found',
