@@ -1,5 +1,5 @@
 <p align="right">
-  <a href="https://www.linkedin.com/in/%C3%B6mer-baran-fidan-99984b386">
+  <a href="https://www.linkedin.com/in/omerbaranfidan">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/readme-badge-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="./assets/readme-badge-light.svg">

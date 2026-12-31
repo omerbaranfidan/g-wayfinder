@@ -11,7 +11,7 @@ export const LAST_VERIFIED_DATE = '2026-12-31';
 export const MAX_PINNED_TOOLS = 8;
 export const GITHUB_REPO_URL = 'https://github.com/omerbaranfidan/g-wayfinder';
 export const GITHUB_PROFILE_URL = 'https://github.com/omerbaranfidan';
-export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/%C3%B6mer-baran-fidan-99984b386';
+export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/omerbaranfidan';
 
 export const ROLES: RoleMeta[] = [
   {
