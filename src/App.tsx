@@ -53,7 +53,9 @@ function readInitialPins(): string[] {
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     const validIds = new Set(TOOLS.map((t) => t.id));
-    return parsed.filter((id): id is string => typeof id === 'string' && validIds.has(id)).slice(0, MAX_PINNED_TOOLS);
+    return parsed
+      .filter((id): id is string => typeof id === 'string' && validIds.has(id))
+      .slice(0, MAX_PINNED_TOOLS);
   } catch {
     return [];
   }
@@ -73,6 +75,7 @@ export function App() {
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const navigatorRef = useRef<HTMLElement | null>(null);
   const toastTimerRef = useRef<number | null>(null);
   const copy = UI_COPY[lang];
 
@@ -90,7 +93,7 @@ export function App() {
     document.documentElement.dataset.theme = theme;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#1D2421' : '#F3EFE6');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#11131B' : '#FFFFFF');
     }
     try {
       localStorage.setItem(STORAGE_KEYS.theme, theme);
@@ -109,6 +112,11 @@ export function App() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        return;
+      }
       const target = e.target as HTMLElement | null;
       const isEditable =
         target?.tagName === 'INPUT' ||
@@ -176,10 +184,9 @@ export function App() {
     }
   };
 
-  const freeNoCardCount = useMemo(
-    () => TOOLS.filter((t) => !t.cardRequired && t.pricingTier !== 'ai_pro_recommended').length,
-    [],
-  );
+  const handleSearchSubmit = () => {
+    navigatorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const searchedMatches = useMemo(() => searchTools(TOOLS, query, lang), [query, lang]);
 
@@ -236,7 +243,10 @@ export function App() {
   );
 
   const pinnedTools = useMemo(
-    () => pinnedIds.map((id) => TOOLS.find((t) => t.id === id)).filter((t): t is (typeof TOOLS)[number] => Boolean(t)),
+    () =>
+      pinnedIds
+        .map((id) => TOOLS.find((t) => t.id === id))
+        .filter((t): t is (typeof TOOLS)[number] => Boolean(t)),
     [pinnedIds],
   );
 
@@ -275,11 +285,9 @@ export function App() {
         <HeroSearchBar
           lang={lang}
           query={query}
-          totalTools={TOOLS.length}
-          freeNoCardCount={freeNoCardCount}
-          workflowsCount={WORKFLOWS.length}
           inputRef={searchInputRef}
           onQueryChange={setQuery}
+          onSearchSubmit={handleSearchSubmit}
         />
 
         <PinnedShelf
@@ -289,14 +297,31 @@ export function App() {
           onApplyStarter={handlePinBatch}
         />
 
-        <section id="navigator" className="workbench-section">
+        <section id="navigator" ref={navigatorRef} className="workbench-section">
           <div className="container">
-            <RoleTabs
-              lang={lang}
-              selectedRole={selectedRole}
-              roleCounts={roleCounts}
-              onSelectRole={setSelectedRole}
-            />
+            <div className="explorer-top-row">
+              <RoleTabs
+                lang={lang}
+                selectedRole={selectedRole}
+                roleCounts={roleCounts}
+                onSelectRole={setSelectedRole}
+              />
+
+              <div className="explorer-meta">
+                <span className="results-count tabular-nums">
+                  {copy.resultsCount(visibleMatches.length, TOOLS.length)}
+                </span>
+                {query.trim().length > 0 && (
+                  <span className="relevance-note">{copy.activeSearchBadge}</span>
+                )}
+                {hasFilters && (
+                  <button type="button" className="clear-filters-btn" onClick={resetFilters}>
+                    <RotateCcw size={13} aria-hidden="true" />
+                    <span>{copy.clearFilters}</span>
+                  </button>
+                )}
+              </div>
+            </div>
 
             <div className="workbench-grid">
               <CategorySidebar
@@ -311,24 +336,6 @@ export function App() {
               />
 
               <div>
-                <div className="results-toolbar">
-                  <div className="results-meta">
-                    <span className="results-count tabular-nums">
-                      {copy.resultsCount(visibleMatches.length, TOOLS.length)}
-                    </span>
-                    {query.trim().length > 0 && (
-                      <span className="relevance-note">{copy.activeSearchBadge}</span>
-                    )}
-                  </div>
-
-                  {hasFilters && (
-                    <button type="button" className="clear-filters-btn" onClick={resetFilters}>
-                      <RotateCcw size={13} aria-hidden="true" />
-                      <span>{copy.clearFilters}</span>
-                    </button>
-                  )}
-                </div>
-
                 {visibleMatches.length > 0 ? (
                   <div className="tools-grid">
                     {visibleMatches.map(({ tool, matchedLegacy, matchedReplacement }) => (

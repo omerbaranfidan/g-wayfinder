@@ -96,7 +96,7 @@ export function ToolDrawer({
 
           <div className="drawer-block is-reality">
             <h3 className="drawer-block-title">
-              <ShieldCheck size={14} color="var(--accent-sage)" aria-hidden="true" />
+              <ShieldCheck size={15} color="var(--primary-text)" aria-hidden="true" />
               <span>{copy.drawerPlanRealityTitle}</span>
             </h3>
             <p>{tool.freeReality[lang]}</p>
@@ -111,7 +111,7 @@ export function ToolDrawer({
 
           <div className="drawer-block is-limit">
             <h3 className="drawer-block-title">
-              <AlertTriangle size={14} color="var(--accent-terracotta)" aria-hidden="true" />
+              <AlertTriangle size={15} color="var(--tertiary)" aria-hidden="true" />
               <span>{copy.drawerHonestLimitTitle}</span>
             </h3>
             <p style={{ marginBottom: 8 }}>
@@ -123,7 +123,7 @@ export function ToolDrawer({
           {tool.legacyNote && (
             <div className="drawer-block is-legacy">
               <h3 className="drawer-block-title">
-                <Info size={14} color="var(--accent-ochre)" aria-hidden="true" />
+                <Info size={15} color="var(--pro-ink)" aria-hidden="true" />
                 <span>{copy.drawerLegacyTitle}</span>
               </h3>
               <p>{tool.legacyNote[lang]}</p>

@@ -29,4 +29,4 @@ Google’ın yapay zeka, araştırma, veri, yazılım, medya ve büyüme araçla
   4. **Hangi ücretli aracın yerine geçer?** & **Eski/birleşen ad yönlendirmesi**
 - **Akıllı arama (0 ms, sıfır API):** TR/EN karakter normalizasyonu + rakip/problem/eski ad ağırlıklı sıralama + Vitest birim testleri.
 - **Kişisel raf:** `localStorage` tabanlı **Benim Çekirdek 8'lim** sabitleme rafı + hızlı başlangıç paketleri.
-- **Görsel dil:** Mat Kağıt (`#F3EFE6`) / Akşam Yosun (`#1D2421`) açık-koyu tema + Kiremit / Adaçayı / Hardal vurgular + köşede fareyle üzerine gelince göz kırpan **`sealed by baran`** piksel fok rozeti.
+- **Görsel dil & Marka:** Google Stitch tasarım sistemine dayalı modern açık/koyu SaaS arayüzü (`#004AC6` ana vurgu, `#943700` ücretsiz plan gerçeği vurgusu), sol üstte 8-bit piksel fok maskotu ve LinkedIn’e bağlı göz kırpan **`sealed by baran`** mührü *(6 sayfalık LinkedIn Carousel PDF’i editoryal `sealed by baran` sunum standardını korur)*.

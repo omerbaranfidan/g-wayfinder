@@ -1,8 +1,25 @@
+import {
+  BookOpen,
+  Clapperboard,
+  Code2,
+  Database,
+  PenTool,
+  TrendingUp,
+} from 'lucide-react';
 import { UI_COPY } from '../data/i18n';
 import { CATEGORIES, PRICING_SHORT_LABELS, ROLES } from '../data/meta';
 import type { CategoryId, Lang, PricingTier, RoleId } from '../types/catalog';
 
 const PRICING_ORDER: PricingTier[] = ['free', 'freemium', 'ai_pro_recommended', 'cloud_free'];
+
+const CATEGORY_ICONS: Record<CategoryId, typeof BookOpen> = {
+  research: BookOpen,
+  dev: Code2,
+  data: Database,
+  media: Clapperboard,
+  design: PenTool,
+  growth: TrendingUp,
+};
 
 interface FilterWorkbenchProps {
   lang: Lang;
@@ -27,7 +44,7 @@ export function RoleTabs({
   const copy = UI_COPY[lang];
 
   return (
-    <div className="role-strip" role="tablist" aria-label={copy.roleFilterLabel}>
+    <div className="role-pill-bar" role="tablist" aria-label={copy.roleFilterLabel}>
       <button
         type="button"
         role="tab"
@@ -36,7 +53,6 @@ export function RoleTabs({
         onClick={() => onSelectRole('all')}
       >
         <span>{copy.allRoles}</span>
-        <span className="role-count tabular-nums">{roleCounts.all}</span>
       </button>
       {ROLES.map((role) => (
         <button
@@ -69,60 +85,80 @@ export function CategorySidebar({
   const copy = UI_COPY[lang];
 
   return (
-    <aside className="category-rail" aria-label={copy.categoryFilterLabel}>
-      <p className="rail-heading">{copy.categoryFilterLabel}</p>
-      <button
-        type="button"
-        className={`cat-btn ${selectedCategory === 'all' ? 'is-active' : ''}`}
-        onClick={() => onSelectCategory('all')}
-      >
-        <span>{copy.allCategories}</span>
-        <span className="cat-count tabular-nums">{categoryCounts.all}</span>
-      </button>
-      {CATEGORIES.map((cat) => (
+    <aside className="sidebar-card" aria-label={copy.categoryFilterLabel}>
+      <div className="sidebar-head">
+        <p className="sidebar-title">{copy.categoryFilterLabel}</p>
         <button
-          key={cat.id}
           type="button"
-          className={`cat-btn ${selectedCategory === cat.id ? 'is-active' : ''}`}
-          onClick={() => onSelectCategory(cat.id)}
-          title={cat.description[lang]}
+          className="sidebar-all-btn"
+          onClick={() => onSelectCategory('all')}
         >
-          <span>{cat.label[lang]}</span>
-          <span className="cat-count tabular-nums">{categoryCounts[cat.id]}</span>
+          {copy.allCategoriesShort}
         </button>
-      ))}
+      </div>
 
-      <div className="rail-divider" aria-hidden="true" />
+      <div className="category-list">
+        {CATEGORIES.map((cat) => {
+          const Icon = CATEGORY_ICONS[cat.id];
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              className={`cat-btn ${selectedCategory === cat.id ? 'is-active' : ''}`}
+              onClick={() =>
+                onSelectCategory(selectedCategory === cat.id ? 'all' : cat.id)
+              }
+              title={cat.description[lang]}
+            >
+              <span className="cat-btn-left">
+                <Icon size={15} className="cat-btn-icon" aria-hidden="true" />
+                <span>{cat.label[lang]}</span>
+              </span>
+              <span className="cat-count tabular-nums">{categoryCounts[cat.id]}</span>
+            </button>
+          );
+        })}
+      </div>
 
-      <p className="rail-heading">{copy.pricingFilterLabel}</p>
-      <div className="pricing-rail-list">
+      <div className="sidebar-divider" aria-hidden="true" />
+
+      <p className="sidebar-title">{copy.pricingFilterLabel}</p>
+      <div className="plan-pill-wrap">
         <button
           type="button"
-          className={`cat-btn ${selectedPricing === 'all' ? 'is-active' : ''}`}
+          className={`plan-pill ${selectedPricing === 'all' ? 'is-active' : ''}`}
           onClick={() => onSelectPricing('all')}
         >
-          <span>{copy.allPricing}</span>
+          {copy.allPricing}
         </button>
         {PRICING_ORDER.map((tier) => (
           <button
             key={tier}
             type="button"
-            className={`cat-btn ${selectedPricing === tier ? 'is-active' : ''}`}
-            onClick={() => onSelectPricing(tier)}
+            className={`plan-pill ${selectedPricing === tier ? 'is-active' : ''}`}
+            onClick={() => onSelectPricing(selectedPricing === tier ? 'all' : tier)}
           >
-            <span>{PRICING_SHORT_LABELS[tier][lang]}</span>
+            {PRICING_SHORT_LABELS[tier][lang]}
           </button>
         ))}
       </div>
 
+      <div className="sidebar-divider" aria-hidden="true" />
+
       <button
         type="button"
-        className={`card-toggle ${noCardOnly ? 'is-active' : ''}`}
-        aria-pressed={noCardOnly}
+        role="switch"
+        aria-checked={noCardOnly}
+        className={`switch-row ${noCardOnly ? 'is-on' : ''}`}
         onClick={onToggleNoCard}
       >
-        <span>{copy.noCardOnly}</span>
-        <span className="toggle-dot" aria-hidden="true" />
+        <span className="switch-copy">
+          <span className="switch-title">{copy.noCardTitle}</span>
+          <span className="switch-sub">{copy.noCardSub}</span>
+        </span>
+        <span className="switch-track" aria-hidden="true">
+          <span className="switch-thumb" />
+        </span>
       </button>
     </aside>
   );

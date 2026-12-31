@@ -1,6 +1,7 @@
 import { Download, Moon, Sun } from 'lucide-react';
 import { UI_COPY } from '../data/i18n';
 import type { Lang } from '../types/catalog';
+import { PixelSealMark } from './PixelSeal';
 
 interface HeaderProps {
   lang: Lang;
@@ -24,16 +25,13 @@ export function Header({
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a href="#top" className="brand-group">
-          <span className="brand-mark" aria-hidden="true">
-            GWF
+        <a href="#top" className="brand-group" aria-label="G-Wayfinder — sealed by baran">
+          <span className="brand-mascot-badge" aria-hidden="true">
+            <PixelSealMark />
           </span>
-          <span className="brand-text">
-            <span className="brand-title-row">
-              <span className="brand-name">G-Wayfinder</span>
-              <span className="unofficial-pill">{copy.unofficialBadge}</span>
-            </span>
-            <span className="brand-sub">{copy.brandSubtitle}</span>
+          <span className="brand-title-row">
+            <span className="brand-name">G-Wayfinder</span>
+            <span className="unofficial-pill">{copy.unofficialBadge}</span>
           </span>
         </a>
 

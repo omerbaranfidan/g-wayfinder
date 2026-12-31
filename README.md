@@ -30,7 +30,7 @@ Instead of dumping 100 random links into an `awesome-google` list, **G-Wayfinder
 - **Zero-API Smart Search** — client-side, instant, diacritic-insensitive TR/EN search routing tasks, competitors (`Perplexity`, `Tableau`, `Runway`), and **retired Google tool names** (`Whisk`, `MusicFX`, `Jules`, `Opal`).
 - **6 Ready-Made Workflow Recipes** — step-by-step tool chains you can inspect or pin in one click.
 - **My Core 8 (`localStorage`)** — personal one-click launcher stored strictly in your browser.
-- **Calm Matte Theme & PWA** — low-glare **Matte Paper (`#F3EFE6`) / Evening Moss (`#1D2421`)** light/dark modes, installable offline-ready shell, and the subtle blinking `sealed by baran` pixel seal badge.
+- **Modern SaaS Theme & PWA** — clean light/dark interface (`#FFFFFF` / `#F6F7FB` & `#11131B` / `#191B23`, `#004AC6` primary, `#943700` reality callouts), installable offline-ready shell, top-left pixel seal mascot, and blinking `sealed by baran` badge linking to LinkedIn.
 
 ### Live Demo
 > Live GitHub Pages demo URL will be added here after deployment approval.
@@ -72,7 +72,7 @@ Google’ın yapay zeka, araştırma, veri, yazılım, medya ve analitik araçla
 - **Sıfır-API Akıllı Arama** — Türkçe karakter duyarsız, anlık arama; problem kelimelerini, ücretli rakipleri (`Perplexity`, `Tableau`, `Runway`) ve **kapanan/birleşen eski Google adlarını** (`Whisk`, `MusicFX`, `Jules`, `Opal`) doğru aktif araca yönlendirir.
 - **6 Hazır İş Akışı Reçetesi** — hedefe göre numaralandırılmış araç zincirleri ve tek tıkla sabitleme.
 - **Benim Çekirdek 8’lim (`localStorage`)** — şifresiz, tamamen tarayıcında saklanan kişisel başlatıcı rafı.
-- **Göz Dostu Mat Tema & PWA** — Mat Kağıt (`#F3EFE6`) / Akşam Yosun (`#1D2421`) açık-koyu tema, masaüstüne kurulabilir PWA ve üzerine gelince göz kırpan `sealed by baran` piksel fok mührü.
+- **Modern Arayüz & PWA** — açık/koyu tema destekli ferah SaaS tasarımı (`#FFFFFF` / `#F6F7FB` ve `#11131B` / `#191B23`), sol üstte 8-bit piksel fok logosu, masaüstüne kurulabilir PWA ve LinkedIn’e bağlı göz kırpan `sealed by baran` mührü.
 
 ### Kurulum
 ```bash

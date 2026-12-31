@@ -11,35 +11,36 @@ export const LAST_VERIFIED_DATE = '2026-12-31';
 export const MAX_PINNED_TOOLS = 8;
 export const GITHUB_REPO_URL = 'https://github.com/omerbaranfidan/g-wayfinder';
 export const GITHUB_PROFILE_URL = 'https://github.com/omerbaranfidan';
+export const LINKEDIN_PROFILE_URL = 'https://www.linkedin.com/in/%C3%B6mer-baran-fidan-99984b386';
 
 export const ROLES: RoleMeta[] = [
   {
     id: 'student',
-    label: { tr: 'Öğrenci & Akademik', en: 'Student & Academic' },
+    label: { tr: 'Öğrenci', en: 'Student' },
     shortLabel: { tr: 'Öğrenci', en: 'Student' },
     hint: { tr: 'Ders, ödev, PDF/podcast, sınav', en: 'Study, papers, PDF/audio, exams' },
   },
   {
     id: 'dev',
-    label: { tr: 'Yazılımcı & Vibe Coding', en: 'Developer & Vibe Coding' },
+    label: { tr: 'Yazılımcı', en: 'Developer' },
     shortLabel: { tr: 'Yazılımcı', en: 'Developer' },
     hint: { tr: 'AI kodlama, API, bulut, prototip', en: 'AI coding, API, cloud, prototypes' },
   },
   {
     id: 'data',
-    label: { tr: 'Veri, İş Analisti & Ofis', en: 'Data, BI & Ops' },
+    label: { tr: 'Veri & Analiz', en: 'Data & BI' },
     shortLabel: { tr: 'Veri & Analiz', en: 'Data & BI' },
     hint: { tr: 'SQL, dashboard, veri seti, otomasyon', en: 'SQL, dashboards, datasets, scripts' },
   },
   {
     id: 'creator',
-    label: { tr: 'İçerik & Influencer', en: 'Creator & Video' },
+    label: { tr: 'İçerik', en: 'Creator' },
     shortLabel: { tr: 'İçerik', en: 'Creator' },
     hint: { tr: 'Video, ses/müzik, trend, SEO', en: 'Video, music, trends, SEO' },
   },
   {
     id: 'design',
-    label: { tr: 'Tasarım & Freelancer', en: 'Design & Freelance' },
+    label: { tr: 'Tasarım & Freelance', en: 'Design & Freelance' },
     shortLabel: { tr: 'Tasarım', en: 'Design' },
     hint: { tr: 'UI taslağı, font, hızlı web sitesi', en: 'UI drafts, fonts, quick sites' },
   },
@@ -48,7 +49,7 @@ export const ROLES: RoleMeta[] = [
 export const CATEGORIES: CategoryMeta[] = [
   {
     id: 'research',
-    label: { tr: 'Araştırma & Bilgi', en: 'Research & Knowledge' },
+    label: { tr: 'Araştırma', en: 'Research' },
     shortLabel: { tr: 'Araştırma', en: 'Research' },
     description: {
       tr: 'Kaynaklı özet, akademik tarama ve belge analizi',
@@ -57,7 +58,7 @@ export const CATEGORIES: CategoryMeta[] = [
   },
   {
     id: 'dev',
-    label: { tr: 'Kodlama, AI & Bulut', en: 'Coding, AI & Cloud' },
+    label: { tr: 'Kodlama & AI', en: 'Coding & AI' },
     shortLabel: { tr: 'Kod & AI', en: 'Code & AI' },
     description: {
       tr: 'Geliştirme ortamı, API, barındırma ve otomasyon',
@@ -66,7 +67,7 @@ export const CATEGORIES: CategoryMeta[] = [
   },
   {
     id: 'data',
-    label: { tr: 'Veri, SQL & İş Zekâsı', en: 'Data, SQL & BI' },
+    label: { tr: 'Veri & İş Zekâsı', en: 'Data & BI' },
     shortLabel: { tr: 'Veri & BI', en: 'Data & BI' },
     description: {
       tr: 'Kurulumsuz SQL, dashboard, veri seti ve iç uygulama',
@@ -75,7 +76,7 @@ export const CATEGORIES: CategoryMeta[] = [
   },
   {
     id: 'media',
-    label: { tr: 'Video, Görsel & Ses', en: 'Video, Image & Audio' },
+    label: { tr: 'Video & Ses', en: 'Video & Audio' },
     shortLabel: { tr: 'Medya', en: 'Media' },
     description: {
       tr: 'AI sahne, müzik, sunum videosu ve 3B harita animasyonu',
@@ -84,7 +85,7 @@ export const CATEGORIES: CategoryMeta[] = [
   },
   {
     id: 'design',
-    label: { tr: 'Tasarım, UI & Web', en: 'Design, UI & Web' },
+    label: { tr: 'Tasarım & Web', en: 'Design & Web' },
     shortLabel: { tr: 'Tasarım', en: 'Design' },
     description: {
       tr: 'Arayüz taslağı, tipografi ve hızlı portföy sitesi',
@@ -93,7 +94,7 @@ export const CATEGORIES: CategoryMeta[] = [
   },
   {
     id: 'growth',
-    label: { tr: 'Büyüme, SEO & Analitik', en: 'Growth, SEO & Analytics' },
+    label: { tr: 'Büyüme & SEO', en: 'Growth & SEO' },
     shortLabel: { tr: 'Büyüme', en: 'Growth' },
     description: {
       tr: 'Arama trendi, indeks sağlığı, trafik ve hız ölçümü',
@@ -105,15 +106,15 @@ export const CATEGORIES: CategoryMeta[] = [
 export const PRICING_LABELS: Record<PricingTier, LocalizedText> = {
   free: { tr: 'Tamamen Ücretsiz', en: 'Completely Free' },
   freemium: { tr: 'Ücretsiz Katman (Kotalı)', en: 'Free Tier (Metered)' },
-  ai_pro_recommended: { tr: 'AI Pro Önerilir', en: 'Best with AI Pro' },
-  cloud_free: { tr: 'Ücretsiz Bulut Kotası', en: 'Free Cloud Quota' },
+  ai_pro_recommended: { tr: 'AI Pro Önerilir', en: 'AI Pro Best' },
+  cloud_free: { tr: 'Ücretsiz Bulut Kotası', en: 'Cloud Free' },
 };
 
 export const PRICING_SHORT_LABELS: Record<PricingTier, LocalizedText> = {
   free: { tr: 'Ücretsiz', en: 'Free' },
-  freemium: { tr: 'Kotalı Ücretsiz', en: 'Free Tier' },
+  freemium: { tr: 'Ücretsiz Katman', en: 'Free Tier' },
   ai_pro_recommended: { tr: 'AI Pro Önerilir', en: 'AI Pro Best' },
-  cloud_free: { tr: 'Bulut Kotası', en: 'Cloud Free' },
+  cloud_free: { tr: 'Bulut Ücretsiz', en: 'Cloud Free' },
 };
 
 export const SUFFICIENCY_LABELS: Record<SufficiencyLevel, LocalizedText> = {
@@ -132,7 +133,7 @@ export const SUFFICIENCY_LABELS: Record<SufficiencyLevel, LocalizedText> = {
 };
 
 export const SUFFICIENCY_SHORT_LABELS: Record<SufficiencyLevel, LocalizedText> = {
-  standalone_pro: { tr: 'İleri seviye', en: 'Pro-ready' },
+  standalone_pro: { tr: 'Yüksek Yeterlilik', en: 'High Sufficiency' },
   standalone_mid: { tr: 'Başlangıç–Orta', en: 'Starter–Mid' },
   prototype_boost: { tr: 'Taslak / Destek', en: 'Draft / Boost' },
 };
@@ -159,6 +160,6 @@ export const STARTER_PACKS: StarterPack[] = [
 ];
 
 export const QUICK_INTENTS: Record<'tr' | 'en', string[]> = {
-  tr: ["PDF'ten podcast", 'ücretsiz SQL', 'Perplexity yerine', 'UI taslağı', 'Whisk'],
-  en: ['PDF to podcast', 'free SQL', 'Perplexity alternative', 'UI wireframe', 'Whisk'],
+  tr: ['ücretsiz SQL', 'Perplexity', 'Whisk', 'UI taslağı', 'PDF podcast'],
+  en: ['free SQL', 'Perplexity', 'Whisk', 'UI design', 'IDE'],
 };

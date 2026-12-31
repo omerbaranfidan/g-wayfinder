@@ -1,7 +1,73 @@
-import { ArrowUpRight, Pin } from 'lucide-react';
+import {
+  Activity,
+  ArrowUpRight,
+  BarChart3,
+  BookOpen,
+  Bot,
+  Clapperboard,
+  Cloud,
+  Code2,
+  Cpu,
+  Database,
+  FileSearch,
+  Flame,
+  Gauge,
+  Globe,
+  GraduationCap,
+  LayoutGrid,
+  Music,
+  PenTool,
+  Pin,
+  Search,
+  Sparkles,
+  Terminal,
+  TrendingUp,
+  Type,
+  Video,
+  Workflow,
+} from 'lucide-react';
 import { UI_COPY } from '../data/i18n';
 import { PRICING_SHORT_LABELS, SUFFICIENCY_SHORT_LABELS } from '../data/meta';
-import type { Lang, PricingTier, ToolItem } from '../types/catalog';
+import type { CategoryId, Lang, PricingTier, ToolItem } from '../types/catalog';
+
+const TOOL_ICON_MAP: Record<string, typeof BookOpen> = {
+  notebooklm: BookOpen,
+  'gemini-deep-research': Search,
+  'google-scholar': GraduationCap,
+  'google-pinpoint': FileSearch,
+  'gemini-gems': Bot,
+  'google-antigravity': Terminal,
+  'google-ai-studio': Sparkles,
+  firebase: Flame,
+  'google-colab': Cpu,
+  'google-apps-script': Workflow,
+  'cloud-run': Cloud,
+  'bigquery-sandbox': Database,
+  'looker-studio': BarChart3,
+  kaggle: Activity,
+  appsheet: LayoutGrid,
+  'google-flow': Clapperboard,
+  'google-flow-music': Music,
+  'google-vids': Video,
+  'google-earth-studio': Globe,
+  'google-stitch': PenTool,
+  'gemini-canvas': Sparkles,
+  'google-fonts': Type,
+  'google-sites': Globe,
+  'google-trends': TrendingUp,
+  'search-console': Search,
+  'google-analytics-4': BarChart3,
+  'pagespeed-insights': Gauge,
+};
+
+const CATEGORY_FALLBACK_ICON: Record<CategoryId, typeof BookOpen> = {
+  research: BookOpen,
+  dev: Code2,
+  data: Database,
+  media: Clapperboard,
+  design: PenTool,
+  growth: TrendingUp,
+};
 
 function pricingBadgeClass(tier: PricingTier): string {
   switch (tier) {
@@ -36,36 +102,40 @@ export function ToolCard({
   onInspect,
 }: ToolCardProps) {
   const copy = UI_COPY[lang];
+  const Icon = TOOL_ICON_MAP[tool.id] ?? CATEGORY_FALLBACK_ICON[tool.category];
 
   return (
     <article className="tool-card">
       <div className="tool-card-top">
-        <div className="tool-heading-group">
-          <div className="tool-title-line">
-            <h3 className="tool-name">{tool.name}</h3>
-            {tool.status === 'labs' && <span className="labs-tag">{copy.labsBadge}</span>}
-          </div>
+        <div className="tool-identity">
+          <span className="tool-icon-box" aria-hidden="true">
+            <Icon size={18} />
+          </span>
 
-          <div className="tool-badge-row">
-            <span className={pricingBadgeClass(tool.pricingTier)}>
-              {PRICING_SHORT_LABELS[tool.pricingTier][lang]}
-            </span>
-            <span className="badge badge-neutral">
-              {SUFFICIENCY_SHORT_LABELS[tool.sufficiency][lang]}
-            </span>
-            <span className="badge badge-neutral">
-              {tool.cardRequired ? copy.cardNeededBadge : copy.noCardBadge}
-            </span>
-            {matchedLegacy && (
-              <span className="badge badge-match">
-                {copy.legacyMatchPrefix} {matchedLegacy} → {tool.name}
+          <div className="tool-heading-group">
+            <div className="tool-title-line">
+              <h3 className="tool-name">{tool.name}</h3>
+              {tool.status === 'labs' && <span className="labs-tag">{copy.labsBadge}</span>}
+            </div>
+
+            <div className="tool-badge-row">
+              <span className={pricingBadgeClass(tool.pricingTier)}>
+                {PRICING_SHORT_LABELS[tool.pricingTier][lang]}
               </span>
-            )}
-            {!matchedLegacy && matchedReplacement && (
-              <span className="badge badge-match">
-                {copy.replacesPrefix} {matchedReplacement}
+              <span className="badge badge-neutral">
+                {SUFFICIENCY_SHORT_LABELS[tool.sufficiency][lang]}
               </span>
-            )}
+              {matchedLegacy && (
+                <span className="badge badge-match">
+                  {copy.legacyMatchPrefix} {matchedLegacy} → {tool.name}
+                </span>
+              )}
+              {!matchedLegacy && matchedReplacement && (
+                <span className="badge badge-match">
+                  {copy.replacesPrefix} {matchedReplacement}
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
@@ -82,26 +152,27 @@ export function ToolCard({
       </div>
 
       <p className="tool-summary">{tool.summary[lang]}</p>
-      <p className="tool-reality-preview">{tool.freeReality[lang]}</p>
+
+      <div className="tool-reality-box">
+        <p className="tool-reality-text">
+          <span className="reality-prefix">{copy.freeRealityPrefix}</span>
+          <span>{tool.freeReality[lang]}</span>
+        </p>
+      </div>
 
       <div className="tool-card-footer">
-        <span className="tool-replaces-mini" title={tool.replaces.join(', ')}>
-          {tool.replaces.length > 0 ? `${copy.replacesPrefix} ${tool.replaces[0]}` : ''}
-        </span>
-        <div className="tool-actions">
-          <button type="button" className="btn-ghost" onClick={() => onInspect(tool.id)}>
-            {copy.detailsAction}
-          </button>
-          <a
-            href={tool.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-open"
-          >
-            <span>{copy.openAction}</span>
-            <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
-        </div>
+        <button type="button" className="btn-ghost" onClick={() => onInspect(tool.id)}>
+          {copy.detailsAction}
+        </button>
+        <a
+          href={tool.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-open"
+        >
+          <span>{copy.openAction}</span>
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
       </div>
     </article>
   );
