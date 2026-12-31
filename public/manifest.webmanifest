@@ -1,0 +1,25 @@
+{
+  "name": "G-Wayfinder — Google Ecosystem Navigator",
+  "short_name": "G-Wayfinder",
+  "description": "Independent, unofficial role- and need-based navigator for Google's AI, data, dev, media, design, and growth tools.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3EFE6",
+  "theme_color": "#F3EFE6",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

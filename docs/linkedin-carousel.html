@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>G-Wayfinder (GWF) · sealed by baran</title>
+  <style>
+    @page {
+      size: 1080px 1350px;
+      margin: 0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      background: #F3EFE6;
+      color: #2B3440;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .mono {
+      font-family: Consolas, 'JetBrains Mono', ui-monospace, monospace;
+      letter-spacing: 0.05em;
+    }
+    .slide {
+      width: 1080px;
+      height: 1350px;
+      padding: 66px 74px 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .slide.paper { background: #F3EFE6; color: #2B3440; }
+    .slide.moss  { background: #1D2421; color: #E8E4DC; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid rgba(43, 52, 64, 0.14);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #5A6470;
+    }
+    .moss .topbar {
+      border-bottom-color: rgba(232, 228, 220, 0.18);
+      color: #A4B0AA;
+    }
+    .pill-tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(166, 90, 62, 0.13);
+      color: #A65A3E;
+    }
+    .moss .pill-tag {
+      background: rgba(207, 126, 94, 0.2);
+      color: #DDA182;
+    }
+
+    .footbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 2px solid rgba(43, 52, 64, 0.14);
+      font-size: 17px;
+      color: #5A6470;
+    }
+    .moss .footbar {
+      border-top-color: rgba(232, 228, 220, 0.18);
+      color: #A4B0AA;
+    }
+    .seal-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 18px;
+      color: #2B3440;
+    }
+    .moss .seal-inline { color: #E8E4DC; }
+    .seal-inline svg { width: 44px; height: 28px; display: block; }
+
+    h1 {
+      font-size: 62px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    h2 {
+      font-size: 42px;
+      line-height: 1.17;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+    .lead {
+      font-size: 24px;
+      line-height: 1.48;
+      color: #56606A;
+    }
+    .moss .lead { color: #C2CCC6; }
+
+    /* Cover */
+    .cover-body {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      margin: auto 0;
+    }
+    .gwf-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 92px;
+      height: 54px;
+      border-radius: 12px;
+      background: #E8E4DC;
+      color: #1D2421;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .cover-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 8px;
+    }
+    .c-stat {
+      background: #252E2A;
+      border: 1px solid #3B4742;
+      border-radius: 14px;
+      padding: 24px 22px;
+    }
+    .c-stat .v {
+      font-size: 40px;
+      font-weight: 700;
+      color: #E8E4DC;
+      margin-bottom: 6px;
+    }
+    .c-stat .k {
+      font-size: 16.5px;
+      color: #A4B0AA;
+    }
+    .disclaimer-strip {
+      padding: 16px 20px;
+      border-radius: 10px;
+      border-left: 5px solid #CF7E5E;
+      background: #252E2A;
+      font-size: 17px;
+      line-height: 1.45;
+      color: #C2CCC6;
+    }
+
+    /* Problem cards + table */
+    .d-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .d-card {
+      background: #EAE4D7;
+      border: 1px solid #CFC7B8;
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .d-num {
+      flex-shrink: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 11px;
+      background: #2B3440;
+      color: #F3EFE6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .d-card h3 { font-size: 23px; margin-bottom: 6px; color: #1F272B; }
+    .d-card p  { font-size: 18.5px; line-height: 1.45; color: #4A545E; }
+
+    table.map-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 22px;
+      background: #EAE4D7;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #CFC7B8;
+    }
+    table.map-tbl th {
+      text-align: left;
+      padding: 15px 18px;
+      font-size: 14.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      background: #2B3440;
+      color: #E8E4DC;
+    }
+    table.map-tbl td {
+      padding: 15px 18px;
+      font-size: 18px;
+      border-bottom: 1px solid #D5CEC0;
+    }
+    table.map-tbl tr:last-child td { border-bottom: none; }
+    .old-name { color: #8B462E; font-weight: 600; }
+    .new-name { color: #365246; font-weight: 700; }
+
+    /* Slide 3 Architecture + Bars */
+    .axis-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .axis-box {
+      border-radius: 14px;
+      padding: 20px 22px;
+      border: 2px solid #CFC7B8;
+      background: #EAE4D7;
+    }
+    .axis-box.sage { border-color: #4A6B5D; background: rgba(74, 107, 93, 0.11); }
+    .axis-box.terra { border-color: #A65A3E; background: rgba(166, 90, 62, 0.10); }
+    .axis-box .k { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #56606A; margin-bottom: 8px; }
+    .axis-box .t { font-size: 22px; font-weight: 700; color: #1F272B; margin-bottom: 10px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mini-tag {
+      font-size: 15px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #F3EFE6;
+      border: 1px solid #CFC7B8;
+      color: #2B3440;
+    }
+
+    .bars {
+      margin-top: 24px;
+      background: #EAE4D7;
+      border: 1px solid #CFC7B8;
+      border-radius: 16px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .bars-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #56606A;
+      margin-bottom: 4px;
+    }
+    .bar-row { display: flex; flex-direction: column; gap: 6px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 18px; font-weight: 600; color: #2B3440; }
+    .bar-track { height: 15px; background: #D8D1C2; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .fill-sage { background: #4A6B5D; }
+    .fill-slate { background: #2B3440; }
+    .fill-terra { background: #A65A3E; }
+    .fill-ochre { background: #9A762F; }
+
+    /* Slide 4 KPI + Honest Limits */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 22px 0;
+    }
+    .kpi {
+      background: #EAE4D7;
+      border: 1px solid #CFC7B8;
+      border-radius: 14px;
+      padding: 20px 18px;
+    }
+    .kpi.dark { background: #2B3440; color: #E8E4DC; border-color: #2B3440; }
+    .kpi .lbl { font-size: 15px; color: #56606A; margin-bottom: 6px; }
+    .kpi.dark .lbl { color: #B4BEC9; }
+    .kpi .val { font-size: 38px; font-weight: 700; }
+    .kpi .sub { font-size: 14.5px; margin-top: 6px; color: #A65A3E; font-weight: 600; }
+    .kpi.dark .sub { color: #DDA182; }
+
+    .limit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .l-card {
+      background: #EAE4D7;
+      border: 1px solid #CFC7B8;
+      border-left: 5px solid #A65A3E;
+      border-radius: 0 12px 12px 0;
+      padding: 18px 20px;
+    }
+    .l-card.ok { border-left-color: #4A6B5D; }
+    .l-card h4 { font-size: 19px; color: #1F272B; margin-bottom: 6px; }
+    .l-card p  { font-size: 16.5px; line-height: 1.42; color: #4A545E; }
+
+    /* Slide 5 Workflows & Search */
+    .wf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .wf-box {
+      background: #EAE4D7;
+      border: 1px solid #CFC7B8;
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .wf-box .role { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #A65A3E; margin-bottom: 6px; }
+    .wf-box .title { font-size: 20px; font-weight: 700; color: #1F272B; margin-bottom: 8px; }
+    .wf-box .chain { font-size: 15.5px; line-height: 1.45; color: #2B3440; font-weight: 600; }
+    .wf-box .ext { font-size: 14.5px; color: #56606A; margin-top: 8px; }
+
+    .search-strip {
+      margin-top: 22px;
+      padding: 22px 24px;
+      background: #2B3440;
+      color: #E8E4DC;
+      border-radius: 14px;
+    }
+    .search-strip .st-head { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: #DDA182; margin-bottom: 8px; font-weight: 700; }
+    .search-strip .st-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+    .st-cell { background: #374351; border-radius: 10px; padding: 14px 16px; }
+    .st-q { font-size: 15px; color: #E8E4DC; font-weight: 700; margin-bottom: 4px; }
+    .st-a { font-size: 14px; color: #B4BEC9; }
+
+    /* Closing */
+    .close-body {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      margin: auto 0;
+    }
+    .takeaways { display: flex; flex-direction: column; gap: 16px; }
+    .t-item {
+      background: #252E2A;
+      border: 1px solid #3B4742;
+      border-left: 5px solid #73A58E;
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      font-size: 20.5px;
+      line-height: 1.45;
+      color: #DDE3DF;
+    }
+    .t-item strong { color: #EFECE5; }
+    .repo-card {
+      background: #252E2A;
+      border: 1.5px solid #4A6B5D;
+      border-radius: 14px;
+      padding: 24px 28px;
+    }
+    .repo-card .url { font-size: 24px; font-weight: 700; color: #EFECE5; margin-bottom: 8px; }
+    .repo-card .cmd { font-size: 17px; color: #A4B0AA; }
+    .crest-big {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 8px;
+      color: #E8E4DC;
+    }
+    .crest-big svg { width: 88px; height: 56px; display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide moss">
+    <div class="topbar">
+      <span class="mono">AÇIK KAYNAK · TR / EN · PWA</span>
+      <span class="mono">01 / 06</span>
+    </div>
+
+    <div class="cover-body">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <span class="gwf-mark mono">GWF</span>
+        <span class="pill-tag mono">Bağımsız / Resmi Değildir</span>
+      </div>
+
+      <h1>G-Wayfinder:<br>Google Ekosistemi İçin İhtiyaç Odaklı Navigator</h1>
+
+      <p class="lead">
+        100 link yığan listeler yerine rol bazlı süzme, dürüst ücretsiz plan sınırları
+        ve hazır iş akışı reçeteleri sunan açık kaynak web / PWA aracı.
+      </p>
+
+      <div class="cover-metrics">
+        <div class="c-stat">
+          <div class="v mono">27</div>
+          <div class="k">2026 doğrulanmış çekirdek araç</div>
+        </div>
+        <div class="c-stat">
+          <div class="v mono">23</div>
+          <div class="k">Kredi kartsız ücretsiz başlangıç</div>
+        </div>
+        <div class="c-stat">
+          <div class="v mono">6</div>
+          <div class="k">Hazır iş akışı reçetesi</div>
+        </div>
+      </div>
+
+      <div class="disclaimer-strip">
+        Google LLC ile bağlantısı yoktur, resmi Google logosu kullanmaz ve şifre / oturum bilgisi istemez.
+      </div>
+    </div>
+
+    <div class="footbar">
+      <div class="seal-inline mono">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57 36" shape-rendering="crispEdges"><g fill="currentColor"><rect x="31" y="2" width="6" height="1"/><rect x="30" y="3" width="8" height="1"/><rect x="29" y="4" width="11" height="1"/><rect x="28" y="5" width="3" height="1"/><rect x="32" y="5" width="9" height="1"/><rect x="26" y="6" width="16" height="1"/><rect x="26" y="7" width="17" height="1"/><rect x="27" y="8" width="17" height="1"/><rect x="32" y="9" width="12" height="1"/><rect x="34" y="10" width="11" height="1"/><rect x="35" y="11" width="11" height="1"/><rect x="34" y="12" width="1" height="1"/><rect x="36" y="12" width="10" height="1"/><rect x="33" y="13" width="2" height="1"/><rect x="36" y="13" width="11" height="1"/><rect x="32" y="14" width="4" height="1"/><rect x="37" y="14" width="10" height="1"/><rect x="32" y="15" width="4" height="1"/><rect x="37" y="15" width="11" height="1"/><rect x="31" y="16" width="5" height="1"/><rect x="37" y="16" width="11" height="1"/><rect x="30" y="17" width="7" height="1"/><rect x="38" y="17" width="10" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="29" y="18" width="8" height="1"/><rect x="38" y="18" width="10" height="1"/><rect x="2" y="19" width="3" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="28" y="19" width="9" height="1"/><rect x="38" y="19" width="11" height="1"/><rect x="3" y="20" width="3" height="1"/><rect x="8" y="20" width="2" height="1"/><rect x="27" y="20" width="10" height="1"/><rect x="38" y="20" width="11" height="1"/><rect x="3" y="21" width="7" height="1"/><rect x="25" y="21" width="12" height="1"/><rect x="38" y="21" width="11" height="1"/><rect x="4" y="22" width="7" height="1"/><rect x="24" y="22" width="13" height="1"/><rect x="38" y="22" width="8" height="1"/><rect x="47" y="22" width="2" height="1"/><rect x="5" y="23" width="6" height="1"/><rect x="22" y="23" width="15" height="1"/><rect x="38" y="23" width="8" height="1"/><rect x="47" y="23" width="2" height="1"/><rect x="6" y="24" width="3" height="1"/><rect x="11" y="24" width="2" height="1"/><rect x="19" y="24" width="17" height="1"/><rect x="37" y="24" width="9" height="1"/><rect x="47" y="24" width="2" height="1"/><rect x="8" y="25" width="28" height="1"/><rect x="37" y="25" width="8" height="1"/><rect x="46" y="25" width="3" height="1"/><rect x="9" y="26" width="27" height="1"/><rect x="37" y="26" width="8" height="1"/><rect x="46" y="26" width="3" height="1"/><rect x="10" y="27" width="25" height="1"/><rect x="36" y="27" width="8" height="1"/><rect x="45" y="27" width="4" height="1"/><rect x="11" y="28" width="17" height="1"/><rect x="29" y="28" width="6" height="1"/><rect x="36" y="28" width="7" height="1"/><rect x="45" y="28" width="4" height="1"/><rect x="13" y="29" width="14" height="1"/><rect x="28" y="29" width="6" height="1"/><rect x="36" y="29" width="6" height="1"/><rect x="44" y="29" width="6" height="1"/><rect x="15" y="30" width="11" height="1"/><rect x="27" y="30" width="7" height="1"/><rect x="35" y="30" width="6" height="1"/><rect x="44" y="30" width="7" height="1"/><rect x="18" y="31" width="6" height="1"/><rect x="26" y="31" width="7" height="1"/><rect x="34" y="31" width="4" height="1"/><rect x="45" y="31" width="8" height="1"/><rect x="25" y="32" width="7" height="1"/><rect x="46" y="32" width="9" height="1"/><rect x="24" y="33" width="6" height="1"/><rect x="48" y="33" width="6" height="1"/></g></svg>
+        <span>sealed by baran</span>
+      </div>
+      <span class="mono">github.com/omerbaranfidan</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PROBLEM & MERGED PRODUCTS -->
+  <section class="slide paper">
+    <div class="topbar">
+      <span class="mono">01 · PROBLEM &amp; ANALİZ</span>
+      <span class="mono">02 / 06</span>
+    </div>
+
+    <div>
+      <h2>Neden Bir Link Listesi Daha Yapmadık?</h2>
+      <p class="lead">
+        Google’ın güçlü araçları Labs, Cloud ve Workspace arasında dağınık. Üstelik çoğu kullanıcı
+        zaten sahip olduğu araçlar yerine başka yerlere para ödüyor.
+      </p>
+
+      <div class="d-grid">
+        <div class="d-card">
+          <div class="d-num mono">01</div>
+          <div>
+            <h3>“Araç Koleksiyonculuğu” Tuzağından Kaçış</h3>
+            <p>Gmail, Haritalar veya YouTube gibi herkesin bildiği kalabalığı çıkardık. Yalnızca az bilinen ama gerçek iş çıkaran <strong>27 çekirdek araç</strong> kaldı.</p>
+          </div>
+        </div>
+        <div class="d-card">
+          <div class="d-num mono">02</div>
+          <div>
+            <h3>“Her Şeyi Google Çözer” Demiyoruz</h3>
+            <p>Hiçbir ürünün satıcısı değiliz. Her kartta tek başına yeterlilik seviyesi ve <em>hangi dış araçla takviye edilmesi gerektiği</em> dürüstçe yazıyor.</p>
+          </div>
+        </div>
+      </div>
+
+      <table class="map-tbl">
+        <thead>
+          <tr>
+            <th>Eski / Kapanan Google Adı</th>
+            <th>2026 Aktif Mirasçısı (GWF Yönlendirmesi)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="old-name">Google Whisk · ImageFX · VideoFX</td>
+            <td class="new-name">→ Google Flow (labs.google/flow)</td>
+          </tr>
+          <tr>
+            <td class="old-name">MusicFX · MusicFX DJ</td>
+            <td class="new-name">→ Google Flow Music (Lyria 4)</td>
+          </tr>
+          <tr>
+            <td class="old-name">Google Jules · Firebase Studio</td>
+            <td class="new-name">→ Google Antigravity / AI Studio</td>
+          </tr>
+          <tr>
+            <td class="old-name">Google Opal (mini-ajan deneyi)</td>
+            <td class="new-name">→ Gemini Gems</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="footbar">
+      <div class="seal-inline mono">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57 36" shape-rendering="crispEdges"><g fill="currentColor"><rect x="31" y="2" width="6" height="1"/><rect x="30" y="3" width="8" height="1"/><rect x="29" y="4" width="11" height="1"/><rect x="28" y="5" width="3" height="1"/><rect x="32" y="5" width="9" height="1"/><rect x="26" y="6" width="16" height="1"/><rect x="26" y="7" width="17" height="1"/><rect x="27" y="8" width="17" height="1"/><rect x="32" y="9" width="12" height="1"/><rect x="34" y="10" width="11" height="1"/><rect x="35" y="11" width="11" height="1"/><rect x="34" y="12" width="1" height="1"/><rect x="36" y="12" width="10" height="1"/><rect x="33" y="13" width="2" height="1"/><rect x="36" y="13" width="11" height="1"/><rect x="32" y="14" width="4" height="1"/><rect x="37" y="14" width="10" height="1"/><rect x="32" y="15" width="4" height="1"/><rect x="37" y="15" width="11" height="1"/><rect x="31" y="16" width="5" height="1"/><rect x="37" y="16" width="11" height="1"/><rect x="30" y="17" width="7" height="1"/><rect x="38" y="17" width="10" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="29" y="18" width="8" height="1"/><rect x="38" y="18" width="10" height="1"/><rect x="2" y="19" width="3" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="28" y="19" width="9" height="1"/><rect x="38" y="19" width="11" height="1"/><rect x="3" y="20" width="3" height="1"/><rect x="8" y="20" width="2" height="1"/><rect x="27" y="20" width="10" height="1"/><rect x="38" y="20" width="11" height="1"/><rect x="3" y="21" width="7" height="1"/><rect x="25" y="21" width="12" height="1"/><rect x="38" y="21" width="11" height="1"/><rect x="4" y="22" width="7" height="1"/><rect x="24" y="22" width="13" height="1"/><rect x="38" y="22" width="8" height="1"/><rect x="47" y="22" width="2" height="1"/><rect x="5" y="23" width="6" height="1"/><rect x="22" y="23" width="15" height="1"/><rect x="38" y="23" width="8" height="1"/><rect x="47" y="23" width="2" height="1"/><rect x="6" y="24" width="3" height="1"/><rect x="11" y="24" width="2" height="1"/><rect x="19" y="24" width="17" height="1"/><rect x="37" y="24" width="9" height="1"/><rect x="47" y="24" width="2" height="1"/><rect x="8" y="25" width="28" height="1"/><rect x="37" y="25" width="8" height="1"/><rect x="46" y="25" width="3" height="1"/><rect x="9" y="26" width="27" height="1"/><rect x="37" y="26" width="8" height="1"/><rect x="46" y="26" width="3" height="1"/><rect x="10" y="27" width="25" height="1"/><rect x="36" y="27" width="8" height="1"/><rect x="45" y="27" width="4" height="1"/><rect x="11" y="28" width="17" height="1"/><rect x="29" y="28" width="6" height="1"/><rect x="36" y="28" width="7" height="1"/><rect x="45" y="28" width="4" height="1"/><rect x="13" y="29" width="14" height="1"/><rect x="28" y="29" width="6" height="1"/><rect x="36" y="29" width="6" height="1"/><rect x="44" y="29" width="6" height="1"/><rect x="15" y="30" width="11" height="1"/><rect x="27" y="30" width="7" height="1"/><rect x="35" y="30" width="6" height="1"/><rect x="44" y="30" width="7" height="1"/><rect x="18" y="31" width="6" height="1"/><rect x="26" y="31" width="7" height="1"/><rect x="34" y="31" width="4" height="1"/><rect x="45" y="31" width="8" height="1"/><rect x="25" y="32" width="7" height="1"/><rect x="46" y="32" width="9" height="1"/><rect x="24" y="33" width="6" height="1"/><rect x="48" y="33" width="6" height="1"/></g></svg>
+        <span>sealed by baran</span>
+      </div>
+      <span class="mono">Doğrulama: 2026-12-31</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: TWO-AXIS ARCHITECTURE -->
+  <section class="slide paper">
+    <div class="topbar">
+      <span class="mono">02 · NAVIGATOR MİMARİSİ</span>
+      <span class="mono">03 / 06</span>
+    </div>
+
+    <div>
+      <h2>İki Eksenli Gezinme + Kişisel Çekirdek 8’li</h2>
+      <p class="lead">
+        Kullanıcı şapkasını (rolünü) ve ana konusunu kesiştirir; sık kullandığı 8 aracı
+        şifresiz <span class="mono">localStorage</span> rafına sabitler.
+      </p>
+
+      <div class="axis-row">
+        <div class="axis-box sage">
+          <div class="k mono">Eksen 1 · Hedef Rol</div>
+          <div class="t">5 Şapka Filtresi</div>
+          <div class="tag-list">
+            <span class="mini-tag">Öğrenci</span>
+            <span class="mini-tag">Yazılımcı</span>
+            <span class="mini-tag">Veri &amp; Analiz</span>
+            <span class="mini-tag">İçerik / Video</span>
+            <span class="mini-tag">Tasarım</span>
+          </div>
+        </div>
+        <div class="axis-box terra">
+          <div class="k mono">Eksen 2 · Navigator</div>
+          <div class="t">6 Ana Başlık</div>
+          <div class="tag-list">
+            <span class="mini-tag">Araştırma</span>
+            <span class="mini-tag">Kod &amp; AI</span>
+            <span class="mini-tag">Veri &amp; BI</span>
+            <span class="mini-tag">Medya</span>
+            <span class="mini-tag">Tasarım &amp; Web</span>
+            <span class="mini-tag">Büyüme &amp; SEO</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bars">
+        <div class="bars-title mono">Kategori Başına Araç Dağılımı (Toplam: 27 Araç)</div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Kodlama, AI &amp; Bulut</span><span class="mono">6 araç · %22,2</span></div>
+          <div class="bar-track"><div class="bar-fill fill-slate" style="width:100%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Araştırma &amp; Bilgi</span><span class="mono">5 araç · %18,5</span></div>
+          <div class="bar-track"><div class="bar-fill fill-sage" style="width:83%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Veri, SQL &amp; İş Zekâsı</span><span class="mono">4 araç · %14,8</span></div>
+          <div class="bar-track"><div class="bar-fill fill-terra" style="width:67%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Video, Görsel &amp; Ses</span><span class="mono">4 araç · %14,8</span></div>
+          <div class="bar-track"><div class="bar-fill fill-ochre" style="width:67%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Tasarım, UI &amp; Web</span><span class="mono">4 araç · %14,8</span></div>
+          <div class="bar-track"><div class="bar-fill fill-sage" style="width:67%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Büyüme, SEO &amp; Analitik</span><span class="mono">4 araç · %14,8</span></div>
+          <div class="bar-track"><div class="bar-fill fill-slate" style="width:67%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footbar">
+      <div class="seal-inline mono">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57 36" shape-rendering="crispEdges"><g fill="currentColor"><rect x="31" y="2" width="6" height="1"/><rect x="30" y="3" width="8" height="1"/><rect x="29" y="4" width="11" height="1"/><rect x="28" y="5" width="3" height="1"/><rect x="32" y="5" width="9" height="1"/><rect x="26" y="6" width="16" height="1"/><rect x="26" y="7" width="17" height="1"/><rect x="27" y="8" width="17" height="1"/><rect x="32" y="9" width="12" height="1"/><rect x="34" y="10" width="11" height="1"/><rect x="35" y="11" width="11" height="1"/><rect x="34" y="12" width="1" height="1"/><rect x="36" y="12" width="10" height="1"/><rect x="33" y="13" width="2" height="1"/><rect x="36" y="13" width="11" height="1"/><rect x="32" y="14" width="4" height="1"/><rect x="37" y="14" width="10" height="1"/><rect x="32" y="15" width="4" height="1"/><rect x="37" y="15" width="11" height="1"/><rect x="31" y="16" width="5" height="1"/><rect x="37" y="16" width="11" height="1"/><rect x="30" y="17" width="7" height="1"/><rect x="38" y="17" width="10" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="29" y="18" width="8" height="1"/><rect x="38" y="18" width="10" height="1"/><rect x="2" y="19" width="3" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="28" y="19" width="9" height="1"/><rect x="38" y="19" width="11" height="1"/><rect x="3" y="20" width="3" height="1"/><rect x="8" y="20" width="2" height="1"/><rect x="27" y="20" width="10" height="1"/><rect x="38" y="20" width="11" height="1"/><rect x="3" y="21" width="7" height="1"/><rect x="25" y="21" width="12" height="1"/><rect x="38" y="21" width="11" height="1"/><rect x="4" y="22" width="7" height="1"/><rect x="24" y="22" width="13" height="1"/><rect x="38" y="22" width="8" height="1"/><rect x="47" y="22" width="2" height="1"/><rect x="5" y="23" width="6" height="1"/><rect x="22" y="23" width="15" height="1"/><rect x="38" y="23" width="8" height="1"/><rect x="47" y="23" width="2" height="1"/><rect x="6" y="24" width="3" height="1"/><rect x="11" y="24" width="2" height="1"/><rect x="19" y="24" width="17" height="1"/><rect x="37" y="24" width="9" height="1"/><rect x="47" y="24" width="2" height="1"/><rect x="8" y="25" width="28" height="1"/><rect x="37" y="25" width="8" height="1"/><rect x="46" y="25" width="3" height="1"/><rect x="9" y="26" width="27" height="1"/><rect x="37" y="26" width="8" height="1"/><rect x="46" y="26" width="3" height="1"/><rect x="10" y="27" width="25" height="1"/><rect x="36" y="27" width="8" height="1"/><rect x="45" y="27" width="4" height="1"/><rect x="11" y="28" width="17" height="1"/><rect x="29" y="28" width="6" height="1"/><rect x="36" y="28" width="7" height="1"/><rect x="45" y="28" width="4" height="1"/><rect x="13" y="29" width="14" height="1"/><rect x="28" y="29" width="6" height="1"/><rect x="36" y="29" width="6" height="1"/><rect x="44" y="29" width="6" height="1"/><rect x="15" y="30" width="11" height="1"/><rect x="27" y="30" width="7" height="1"/><rect x="35" y="30" width="6" height="1"/><rect x="44" y="30" width="7" height="1"/><rect x="18" y="31" width="6" height="1"/><rect x="26" y="31" width="7" height="1"/><rect x="34" y="31" width="4" height="1"/><rect x="45" y="31" width="8" height="1"/><rect x="25" y="32" width="7" height="1"/><rect x="46" y="32" width="9" height="1"/><rect x="24" y="33" width="6" height="1"/><rect x="48" y="33" width="6" height="1"/></g></svg>
+        <span>sealed by baran</span>
+      </div>
+      <span class="mono">Tek kaynak: src/data/tools.ts</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: HONEST FREE-TIER REALITY -->
+  <section class="slide paper">
+    <div class="topbar">
+      <span class="mono">03 · DÜRÜSTLÜK KATMANI</span>
+      <span class="mono">04 / 06</span>
+    </div>
+
+    <div>
+      <h2>Ücretsiz Plan Gerçeği &amp; Google’ın Sınırları</h2>
+      <p class="lead">
+        “Ücretsiz” yazıp kullanıcıyı 50 kredi duvarına veya kredi kartı ekranına çarptırmak yok.
+        Her araç kartında gerçek kota ve dış takviye önerisi bulunur.
+      </p>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="lbl">Tamamen Ücretsiz</div>
+          <div class="val mono">13</div>
+          <div class="sub">Kartsız, doğrudan kullanım</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Kotalı / Bulut Ücretsiz</div>
+          <div class="val mono">11</div>
+          <div class="sub">9 kotalı + 2 bulut kotası</div>
+        </div>
+        <div class="kpi dark">
+          <div class="lbl">AI Pro Önerilir</div>
+          <div class="val mono">3</div>
+          <div class="sub">Flow · Deep Research · Vids</div>
+        </div>
+      </div>
+
+      <div class="bars" style="margin-top:0;gap:14px;">
+        <div class="bars-title mono">Tek Başına Yeterlilik Seviyesi</div>
+        <div class="bar-row">
+          <div class="bar-head"><span>İleri seviyeye kadar tek başına taşır</span><span class="mono">11 araç · %40,7</span></div>
+          <div class="bar-track"><div class="bar-fill fill-sage" style="width:92%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Başlangıç–Orta işler için yeterli</span><span class="mono">12 araç · %44,4</span></div>
+          <div class="bar-track"><div class="bar-fill fill-slate" style="width:100%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Taslak / hızlandırıcı (takviye gerekir)</span><span class="mono">4 araç · %14,8</span></div>
+          <div class="bar-track"><div class="bar-fill fill-terra" style="width:33%"></div></div>
+        </div>
+      </div>
+
+      <div class="limit-grid">
+        <div class="l-card ok">
+          <h4>BigQuery Sandbox Tuzak Notu</h4>
+          <p>Kart istemez (1 TiB/ay) ama tablolar <strong>60 gün sonra</strong> otomatik silinir.</p>
+        </div>
+        <div class="l-card">
+          <h4>AppSheet &amp; Cloud Run Notu</h4>
+          <p>AppSheet ücretsizde <strong>10 test kullanıcısı</strong>; Cloud Run aktivasyonda <strong>kart ister</strong>.</p>
+        </div>
+        <div class="l-card">
+          <h4>Video &amp; Tasarım Sınırı</h4>
+          <p>Kurgu için <strong>DaVinci / CapCut</strong>, tasarım sistemi için <strong>Figma</strong> hâlâ şart.</p>
+        </div>
+        <div class="l-card">
+          <h4>İş Analistliği &amp; 3B Oyun</h4>
+          <p>TR piyasasında <strong>Power BI + Excel</strong>; 3B oyunda <strong>Unity / Godot</strong> gerekir.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footbar">
+      <div class="seal-inline mono">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57 36" shape-rendering="crispEdges"><g fill="currentColor"><rect x="31" y="2" width="6" height="1"/><rect x="30" y="3" width="8" height="1"/><rect x="29" y="4" width="11" height="1"/><rect x="28" y="5" width="3" height="1"/><rect x="32" y="5" width="9" height="1"/><rect x="26" y="6" width="16" height="1"/><rect x="26" y="7" width="17" height="1"/><rect x="27" y="8" width="17" height="1"/><rect x="32" y="9" width="12" height="1"/><rect x="34" y="10" width="11" height="1"/><rect x="35" y="11" width="11" height="1"/><rect x="34" y="12" width="1" height="1"/><rect x="36" y="12" width="10" height="1"/><rect x="33" y="13" width="2" height="1"/><rect x="36" y="13" width="11" height="1"/><rect x="32" y="14" width="4" height="1"/><rect x="37" y="14" width="10" height="1"/><rect x="32" y="15" width="4" height="1"/><rect x="37" y="15" width="11" height="1"/><rect x="31" y="16" width="5" height="1"/><rect x="37" y="16" width="11" height="1"/><rect x="30" y="17" width="7" height="1"/><rect x="38" y="17" width="10" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="29" y="18" width="8" height="1"/><rect x="38" y="18" width="10" height="1"/><rect x="2" y="19" width="3" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="28" y="19" width="9" height="1"/><rect x="38" y="19" width="11" height="1"/><rect x="3" y="20" width="3" height="1"/><rect x="8" y="20" width="2" height="1"/><rect x="27" y="20" width="10" height="1"/><rect x="38" y="20" width="11" height="1"/><rect x="3" y="21" width="7" height="1"/><rect x="25" y="21" width="12" height="1"/><rect x="38" y="21" width="11" height="1"/><rect x="4" y="22" width="7" height="1"/><rect x="24" y="22" width="13" height="1"/><rect x="38" y="22" width="8" height="1"/><rect x="47" y="22" width="2" height="1"/><rect x="5" y="23" width="6" height="1"/><rect x="22" y="23" width="15" height="1"/><rect x="38" y="23" width="8" height="1"/><rect x="47" y="23" width="2" height="1"/><rect x="6" y="24" width="3" height="1"/><rect x="11" y="24" width="2" height="1"/><rect x="19" y="24" width="17" height="1"/><rect x="37" y="24" width="9" height="1"/><rect x="47" y="24" width="2" height="1"/><rect x="8" y="25" width="28" height="1"/><rect x="37" y="25" width="8" height="1"/><rect x="46" y="25" width="3" height="1"/><rect x="9" y="26" width="27" height="1"/><rect x="37" y="26" width="8" height="1"/><rect x="46" y="26" width="3" height="1"/><rect x="10" y="27" width="25" height="1"/><rect x="36" y="27" width="8" height="1"/><rect x="45" y="27" width="4" height="1"/><rect x="11" y="28" width="17" height="1"/><rect x="29" y="28" width="6" height="1"/><rect x="36" y="28" width="7" height="1"/><rect x="45" y="28" width="4" height="1"/><rect x="13" y="29" width="14" height="1"/><rect x="28" y="29" width="6" height="1"/><rect x="36" y="29" width="6" height="1"/><rect x="44" y="29" width="6" height="1"/><rect x="15" y="30" width="11" height="1"/><rect x="27" y="30" width="7" height="1"/><rect x="35" y="30" width="6" height="1"/><rect x="44" y="30" width="7" height="1"/><rect x="18" y="31" width="6" height="1"/><rect x="26" y="31" width="7" height="1"/><rect x="34" y="31" width="4" height="1"/><rect x="45" y="31" width="8" height="1"/><rect x="25" y="32" width="7" height="1"/><rect x="46" y="32" width="9" height="1"/><rect x="24" y="33" width="6" height="1"/><rect x="48" y="33" width="6" height="1"/></g></svg>
+        <span>sealed by baran</span>
+      </div>
+      <span class="mono">23 / 27 kartsız başlangıç</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: WORKFLOWS & ZERO-API SEARCH -->
+  <section class="slide paper">
+    <div class="topbar">
+      <span class="mono">04 · REÇETELER &amp; AKILLI ARAMA</span>
+      <span class="mono">05 / 06</span>
+    </div>
+
+    <div>
+      <h2>Hazır İş Akışı Reçeteleri &amp; Sıfır-API Arama</h2>
+      <p class="lead">
+        Tek tek araç bakmak yerine hedefe göre birbirini tamamlayan zincirler ve
+        anında çalışan, birim testli çift dilli arama motoru.
+      </p>
+
+      <div class="wf-grid">
+        <div class="wf-box">
+          <div class="role mono">Öğrenci</div>
+          <div class="title">Sınav &amp; Araştırma Kiti</div>
+          <div class="chain">Scholar → NotebookLM → Gemini Canvas</div>
+          <div class="ext">Takviye: uzun vadeli notlar için Obsidian.</div>
+        </div>
+        <div class="wf-box">
+          <div class="role mono">Veri &amp; İş Analisti</div>
+          <div class="title">Kurulumsuz SQL &amp; Pano Kiti</div>
+          <div class="chain">Kaggle → BigQuery Sandbox → Looker Studio</div>
+          <div class="ext">Takviye: iş ilanları için Excel + Power BI.</div>
+        </div>
+        <div class="wf-box">
+          <div class="role mono">Yazılımcı</div>
+          <div class="title">Fikirden Canlı Uygulamaya</div>
+          <div class="chain">Stitch → Antigravity → Firebase Spark</div>
+          <div class="ext">Sunucu fonksiyonu gerekirse Blaze/Cloud Run.</div>
+        </div>
+        <div class="wf-box">
+          <div class="role mono">İçerik &amp; Video</div>
+          <div class="title">Düşük Bütçeli Üretim Kiti</div>
+          <div class="chain">Trends → Deep Research → Flow → Flow Music</div>
+          <div class="ext">Takviye: kurgu için DaVinci / CapCut.</div>
+        </div>
+        <div class="wf-box">
+          <div class="role mono">Tasarım &amp; Freelance</div>
+          <div class="title">Hızlı Vitrin &amp; Prototip</div>
+          <div class="chain">Stitch → Google Fonts → Sites → PageSpeed</div>
+          <div class="ext">Takviye: marka sistemi için Figma.</div>
+        </div>
+        <div class="wf-box">
+          <div class="role mono">Büyüme &amp; BI</div>
+          <div class="title">SEO &amp; Pazar Nabzı Kiti</div>
+          <div class="chain">Trends → Search Console → GA4 → Looker</div>
+          <div class="ext">Hafif site için Cloudflare Web Analytics.</div>
+        </div>
+      </div>
+
+      <div class="search-strip">
+        <div class="st-head mono">0 ms · Tarayıcı İçi Akıllı Arama (TR/EN Normalizasyon + Vitest)</div>
+        <div style="font-size:17px;color:#DDE3DF;">API anahtarı veya sunucu yok. Karakter duyarsız sorgu, rakip eşleme ve eski ad yönlendirmesi.</div>
+        <div class="st-grid">
+          <div class="st-cell">
+            <div class="st-q mono">"ucretsiz sql"</div>
+            <div class="st-a">→ BigQuery Sandbox</div>
+          </div>
+          <div class="st-cell">
+            <div class="st-q mono">"Perplexity"</div>
+            <div class="st-a">→ Gemini Deep Research</div>
+          </div>
+          <div class="st-cell">
+            <div class="st-q mono">"Whisk"</div>
+            <div class="st-a">→ Google Flow (Eski ad)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footbar">
+      <div class="seal-inline mono">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57 36" shape-rendering="crispEdges"><g fill="currentColor"><rect x="31" y="2" width="6" height="1"/><rect x="30" y="3" width="8" height="1"/><rect x="29" y="4" width="11" height="1"/><rect x="28" y="5" width="3" height="1"/><rect x="32" y="5" width="9" height="1"/><rect x="26" y="6" width="16" height="1"/><rect x="26" y="7" width="17" height="1"/><rect x="27" y="8" width="17" height="1"/><rect x="32" y="9" width="12" height="1"/><rect x="34" y="10" width="11" height="1"/><rect x="35" y="11" width="11" height="1"/><rect x="34" y="12" width="1" height="1"/><rect x="36" y="12" width="10" height="1"/><rect x="33" y="13" width="2" height="1"/><rect x="36" y="13" width="11" height="1"/><rect x="32" y="14" width="4" height="1"/><rect x="37" y="14" width="10" height="1"/><rect x="32" y="15" width="4" height="1"/><rect x="37" y="15" width="11" height="1"/><rect x="31" y="16" width="5" height="1"/><rect x="37" y="16" width="11" height="1"/><rect x="30" y="17" width="7" height="1"/><rect x="38" y="17" width="10" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="29" y="18" width="8" height="1"/><rect x="38" y="18" width="10" height="1"/><rect x="2" y="19" width="3" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="28" y="19" width="9" height="1"/><rect x="38" y="19" width="11" height="1"/><rect x="3" y="20" width="3" height="1"/><rect x="8" y="20" width="2" height="1"/><rect x="27" y="20" width="10" height="1"/><rect x="38" y="20" width="11" height="1"/><rect x="3" y="21" width="7" height="1"/><rect x="25" y="21" width="12" height="1"/><rect x="38" y="21" width="11" height="1"/><rect x="4" y="22" width="7" height="1"/><rect x="24" y="22" width="13" height="1"/><rect x="38" y="22" width="8" height="1"/><rect x="47" y="22" width="2" height="1"/><rect x="5" y="23" width="6" height="1"/><rect x="22" y="23" width="15" height="1"/><rect x="38" y="23" width="8" height="1"/><rect x="47" y="23" width="2" height="1"/><rect x="6" y="24" width="3" height="1"/><rect x="11" y="24" width="2" height="1"/><rect x="19" y="24" width="17" height="1"/><rect x="37" y="24" width="9" height="1"/><rect x="47" y="24" width="2" height="1"/><rect x="8" y="25" width="28" height="1"/><rect x="37" y="25" width="8" height="1"/><rect x="46" y="25" width="3" height="1"/><rect x="9" y="26" width="27" height="1"/><rect x="37" y="26" width="8" height="1"/><rect x="46" y="26" width="3" height="1"/><rect x="10" y="27" width="25" height="1"/><rect x="36" y="27" width="8" height="1"/><rect x="45" y="27" width="4" height="1"/><rect x="11" y="28" width="17" height="1"/><rect x="29" y="28" width="6" height="1"/><rect x="36" y="28" width="7" height="1"/><rect x="45" y="28" width="4" height="1"/><rect x="13" y="29" width="14" height="1"/><rect x="28" y="29" width="6" height="1"/><rect x="36" y="29" width="6" height="1"/><rect x="44" y="29" width="6" height="1"/><rect x="15" y="30" width="11" height="1"/><rect x="27" y="30" width="7" height="1"/><rect x="35" y="30" width="6" height="1"/><rect x="44" y="30" width="7" height="1"/><rect x="18" y="31" width="6" height="1"/><rect x="26" y="31" width="7" height="1"/><rect x="34" y="31" width="4" height="1"/><rect x="45" y="31" width="8" height="1"/><rect x="25" y="32" width="7" height="1"/><rect x="46" y="32" width="9" height="1"/><rect x="24" y="33" width="6" height="1"/><rect x="48" y="33" width="6" height="1"/></g></svg>
+        <span>sealed by baran</span>
+      </div>
+      <span class="mono">Vite · React · TypeScript · Vitest</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: CLOSING -->
+  <section class="slide moss">
+    <div class="topbar">
+      <span class="mono">05 · AÇIK KAYNAK &amp; KATKI</span>
+      <span class="mono">06 / 06</span>
+    </div>
+
+    <div class="close-body">
+      <div><span class="pill-tag mono">İncele, Kullan &amp; Katkı Yap</span></div>
+      <h2>Kendi Çalışma Tezgâhından Açık Kaynak Araca</h2>
+
+      <div class="takeaways">
+        <div class="t-item"><strong>İş analizi bakışıyla:</strong> Araç adını değil yükselen problemi, ücretsiz limit gerçeğini ve dürüst sınırı öne çıkarmak.</div>
+        <div class="t-item"><strong>Mühendislik bakışıyla:</strong> Katı tipli TR/EN veri şeması, 7/7 geçen birim testleri, sıfır konsol hatası ve kurulabilir PWA.</div>
+        <div class="t-item"><strong>Topluluk kültürüyle:</strong> Tek dosyadan (<span class="mono">src/data/tools.ts</span>) güncellenebilir MIT lisanslı yapı.</div>
+      </div>
+
+      <div class="repo-card">
+        <div class="url mono">github.com/omerbaranfidan/g-wayfinder</div>
+        <div class="cmd mono">npm install  ·  npm test  ·  npm run build  ·  MIT License</div>
+      </div>
+
+      <div class="crest-big">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57 36" shape-rendering="crispEdges"><g fill="currentColor"><rect x="31" y="2" width="6" height="1"/><rect x="30" y="3" width="8" height="1"/><rect x="29" y="4" width="11" height="1"/><rect x="28" y="5" width="3" height="1"/><rect x="32" y="5" width="9" height="1"/><rect x="26" y="6" width="16" height="1"/><rect x="26" y="7" width="17" height="1"/><rect x="27" y="8" width="17" height="1"/><rect x="32" y="9" width="12" height="1"/><rect x="34" y="10" width="11" height="1"/><rect x="35" y="11" width="11" height="1"/><rect x="34" y="12" width="1" height="1"/><rect x="36" y="12" width="10" height="1"/><rect x="33" y="13" width="2" height="1"/><rect x="36" y="13" width="11" height="1"/><rect x="32" y="14" width="4" height="1"/><rect x="37" y="14" width="10" height="1"/><rect x="32" y="15" width="4" height="1"/><rect x="37" y="15" width="11" height="1"/><rect x="31" y="16" width="5" height="1"/><rect x="37" y="16" width="11" height="1"/><rect x="30" y="17" width="7" height="1"/><rect x="38" y="17" width="10" height="1"/><rect x="2" y="18" width="1" height="1"/><rect x="29" y="18" width="8" height="1"/><rect x="38" y="18" width="10" height="1"/><rect x="2" y="19" width="3" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="28" y="19" width="9" height="1"/><rect x="38" y="19" width="11" height="1"/><rect x="3" y="20" width="3" height="1"/><rect x="8" y="20" width="2" height="1"/><rect x="27" y="20" width="10" height="1"/><rect x="38" y="20" width="11" height="1"/><rect x="3" y="21" width="7" height="1"/><rect x="25" y="21" width="12" height="1"/><rect x="38" y="21" width="11" height="1"/><rect x="4" y="22" width="7" height="1"/><rect x="24" y="22" width="13" height="1"/><rect x="38" y="22" width="8" height="1"/><rect x="47" y="22" width="2" height="1"/><rect x="5" y="23" width="6" height="1"/><rect x="22" y="23" width="15" height="1"/><rect x="38" y="23" width="8" height="1"/><rect x="47" y="23" width="2" height="1"/><rect x="6" y="24" width="3" height="1"/><rect x="11" y="24" width="2" height="1"/><rect x="19" y="24" width="17" height="1"/><rect x="37" y="24" width="9" height="1"/><rect x="47" y="24" width="2" height="1"/><rect x="8" y="25" width="28" height="1"/><rect x="37" y="25" width="8" height="1"/><rect x="46" y="25" width="3" height="1"/><rect x="9" y="26" width="27" height="1"/><rect x="37" y="26" width="8" height="1"/><rect x="46" y="26" width="3" height="1"/><rect x="10" y="27" width="25" height="1"/><rect x="36" y="27" width="8" height="1"/><rect x="45" y="27" width="4" height="1"/><rect x="11" y="28" width="17" height="1"/><rect x="29" y="28" width="6" height="1"/><rect x="36" y="28" width="7" height="1"/><rect x="45" y="28" width="4" height="1"/><rect x="13" y="29" width="14" height="1"/><rect x="28" y="29" width="6" height="1"/><rect x="36" y="29" width="6" height="1"/><rect x="44" y="29" width="6" height="1"/><rect x="15" y="30" width="11" height="1"/><rect x="27" y="30" width="7" height="1"/><rect x="35" y="30" width="6" height="1"/><rect x="44" y="30" width="7" height="1"/><rect x="18" y="31" width="6" height="1"/><rect x="26" y="31" width="7" height="1"/><rect x="34" y="31" width="4" height="1"/><rect x="45" y="31" width="8" height="1"/><rect x="25" y="32" width="7" height="1"/><rect x="46" y="32" width="9" height="1"/><rect x="24" y="33" width="6" height="1"/><rect x="48" y="33" width="6" height="1"/></g></svg>
+        <div>
+          <div class="mono" style="font-size:28px;font-weight:600;color:#E8E4DC">sealed by baran</div>
+          <div style="font-size:19px;color:#A4B0AA;margin-top:4px">Ömer Baran Fidan · Yönetim Bilişim Sistemleri</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footbar">
+      <span class="mono">linkedin.com/in/ömer-baran-fidan-99984b386</span>
+      <span class="mono">06 / 06</span>
+    </div>
+  </section>
+
+</body>
+</html>

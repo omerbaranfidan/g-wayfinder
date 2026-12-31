@@ -1,0 +1,84 @@
+:root {
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --atlas-canvas: #F3EFE6;
+  --atlas-surface: #FAF7F1;
+  --atlas-surface-elevated: #FCFBF7;
+  --atlas-inset: #E8E2D4;
+
+  --ink-primary: #1F272B;
+  --ink-secondary: #2B3440;
+  --ink-tertiary: #56606A;
+  --ink-muted: #767E84;
+
+  --border-subtle: rgba(43, 52, 64, 0.12);
+  --border-strong: rgba(43, 52, 64, 0.25);
+
+  --accent-terracotta: #A65A3E;
+  --accent-terracotta-soft: rgba(166, 90, 62, 0.11);
+  --accent-sage: #4A6B5D;
+  --accent-sage-soft: rgba(74, 107, 93, 0.12);
+  --accent-ochre: #9A762F;
+  --accent-ochre-soft: rgba(154, 118, 47, 0.13);
+  --accent-slate-soft: rgba(43, 52, 64, 0.08);
+
+  --shadow-card: 0 0 0 1px rgba(43, 52, 64, 0.08), 0 1px 2px rgba(43, 52, 64, 0.05), 0 4px 10px -4px rgba(43, 52, 64, 0.06);
+  --shadow-card-hover: 0 0 0 1px rgba(43, 52, 64, 0.18), 0 6px 16px -6px rgba(43, 52, 64, 0.12);
+  --shadow-drawer: -12px 0 32px rgba(31, 39, 43, 0.12);
+  --backdrop-overlay: rgba(29, 36, 33, 0.42);
+  --focus-ring: 0 0 0 2px #F3EFE6, 0 0 0 4px #A65A3E;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --atlas-canvas: #1D2421;
+  --atlas-surface: #242D29;
+  --atlas-surface-elevated: #2B3631;
+  --atlas-inset: #161C19;
+
+  --ink-primary: #EFECE5;
+  --ink-secondary: #D4CFC4;
+  --ink-tertiary: #9FA8A2;
+  --ink-muted: #79837D;
+
+  --border-subtle: rgba(232, 228, 220, 0.10);
+  --border-strong: rgba(232, 228, 220, 0.24);
+
+  --accent-terracotta: #CF7E5E;
+  --accent-terracotta-soft: rgba(207, 126, 94, 0.16);
+  --accent-sage: #73A58E;
+  --accent-sage-soft: rgba(115, 165, 142, 0.16);
+  --accent-ochre: #C9A252;
+  --accent-ochre-soft: rgba(201, 162, 82, 0.15);
+  --accent-slate-soft: rgba(232, 228, 220, 0.08);
+
+  --shadow-card: 0 0 0 1px rgba(232, 228, 220, 0.09);
+  --shadow-card-hover: 0 0 0 1px rgba(232, 228, 220, 0.22);
+  --shadow-drawer: -12px 0 36px rgba(0, 0, 0, 0.42);
+  --backdrop-overlay: rgba(11, 15, 13, 0.62);
+  --focus-ring: 0 0 0 2px #1D2421, 0 0 0 4px #CF7E5E;
+}
